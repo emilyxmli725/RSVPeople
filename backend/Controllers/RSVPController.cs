@@ -21,7 +21,7 @@ public class RSVPController : ControllerBase
         _db = db;
     }
 
-    // GET /api/rsvps
+    // GET /api/rsvp
     [HttpGet]
     public async Task<ActionResult<List<RsvpResponse>>> GetAllRsvps()
     {
@@ -33,47 +33,37 @@ public class RSVPController : ControllerBase
             r.AttendeeName,
             r.ContactInfo,
             r.DietaryRestrictions,
-            r.RegisteredAt,
-            r.Event,
-            r.Attendee
+            r.RegisteredAt
         ))
         .ToListAsync();
 
         return Ok(Rsvps);
     }
 
-    // GET /api/rsvps/my-events/{attendeeID}
-    [HttpGet("attendeeId")]
-    public async Task<ActionResult<List<EventResponse>>> GetEventsByAttendeeId(int? attendeeId)
+    // GET /api/rsvp/my-events/{attendeeID}
+    [HttpGet("my-events/{attendeeId}")]
+    public async Task<ActionResult<List<EventResponse>>> GetEventsByAttendeeId(int attendeeId)
     {
-        if (!attendeeId.HasValue)
+        var attendee = await _db.Users.FindAsync(attendeeId);
+
+        if (attendee is null)
         {
             return NotFound(new { message = "User not found."});
         }
 
-        var attendeeRsvps = await _db.Rsvps
+        var eventIds = await _db.Rsvps
             .Where(r => r.AttendeeId == attendeeId)
-            .Select(r => new RsvpResponse(
-                r.RsvpId,
-                r.EventId,
-                r.AttendeeId,
-                r.AttendeeName,
-                r.ContactInfo,
-                r.DietaryRestrictions,
-                r.RegisteredAt,
-                r.Event,
-                r.Attendee
-            ))
+            .Select(r => r.EventId)
+            .Distinct()
             .ToListAsync();
 
-        if (attendeeRsvps is null)
+        if (!eventIds.Any())
         {
-            return NotFound(new { message = "RSVPs not found."});
+            return NotFound(new { message = "Events not found."});
         }
 
-        var attendeeEvents = attendeeRsvps
-            .Select(e => e.Event)
-            .DistinctBy(e => e.EventId)
+        var attendeeEvents = await _db.Events
+            .Where(e => eventIds.Contains(e.EventId))
             .Select(e => new EventResponse(
                 e.EventId,
                 e.OrganizerId,
@@ -82,22 +72,15 @@ public class RSVPController : ControllerBase
                 e.EventDesc,
                 e.EventLocation,
                 e.EventDate,
-                e.EventCreateTime,
-                e.Organizer,
-                e.Rsvps
+                e.EventCreateTime
             ))
-            .ToList();
-
-        if (attendeeEvents is null)
-        {
-            return NotFound(new { message = "Events not found."});
-        }
+            .ToListAsync();
 
         return Ok(attendeeEvents);
     }
 
-    // GET /api/events/{eventId}/rsvps
-    [HttpGet("eventId")]
+    // GET /api/rsvp/event/{eventId}
+    [HttpGet("event/{eventId}")]
     public async Task<ActionResult<List<RsvpResponse>>> GetRsvpsByEventId(int eventId)
     {
         var curEvent = await _db.Events
@@ -117,17 +100,15 @@ public class RSVPController : ControllerBase
                 r.AttendeeName,
                 r.ContactInfo,
                 r.DietaryRestrictions,
-                r.RegisteredAt,
-                r.Event,
-                r.Attendee
+                r.RegisteredAt
             ))
             .ToList();
 
         return Ok(rsvps);
     }
 
-    // POST /api/rsvps
-    [HttpPost("createRsvp")]
+    // POST /api/rsvp
+    [HttpPost]
     public async Task<ActionResult<RsvpResponse>> CreateRsvp(CreateRsvpRequest request)
     {
         var curEvent = request.EventId;
@@ -159,9 +140,7 @@ public class RSVPController : ControllerBase
             AttendeeName = name,
             ContactInfo = contact,
             DietaryRestrictions = request.DietaryRestrictions,
-            RegisteredAt = DateTime.UtcNow,
-            Event = eventCheck,
-            Attendee = request.Attendee
+            RegisteredAt = DateTime.UtcNow
         };
 
         _db.Rsvps.Add(newRsvp);
@@ -174,16 +153,14 @@ public class RSVPController : ControllerBase
             newRsvp.AttendeeName,
             newRsvp.ContactInfo,
             newRsvp.DietaryRestrictions,
-            newRsvp.RegisteredAt,
-            newRsvp.Event,
-            newRsvp.Attendee
+            newRsvp.RegisteredAt
         );
 
         return Ok(returnRsvp);
     }
 
-    // PUT /api/rsvps/{id}
-    [HttpPut("rsvpId")]
+    // PUT /api/rsvp/{id}
+    [HttpPut("{rsvpId}")]
     public async Task<ActionResult<RsvpResponse>> UpdateRsvp(int rsvpId, RsvpUpdateRequest request)
     {
         var rsvp = await _db.Rsvps.FindAsync(rsvpId);
@@ -217,16 +194,14 @@ public class RSVPController : ControllerBase
             rsvp.AttendeeName,
             rsvp.ContactInfo,
             rsvp.DietaryRestrictions,
-            rsvp.RegisteredAt,
-            rsvp.Event,
-            rsvp.Attendee
+            rsvp.RegisteredAt
         );
 
         return Ok(returnRsvp);
     }
 
-    // DELETE /api/rsvps/{id}
-    [HttpDelete("rsvpId")]
+    // DELETE /api/rsvp/{id}
+    [HttpDelete("{rsvpId}")]
     public async Task<ActionResult> DeleteRsvp(int rsvpId)
     {
         var rsvp = await _db.Rsvps.FindAsync(rsvpId);
