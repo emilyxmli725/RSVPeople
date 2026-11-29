@@ -14,7 +14,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/attendee" element={<Attendee />} />
         <Route path="/organizer" element={<Organizer/>} />
-        <Route path="/CreateEvent" element={<CreateEvent/>} />
+        <Route path="/createevent" element={<CreateEvent/>} />
         <Route path="/rsvp" element={<RSVP />} />
         <Route path="/confirmationrsvp" element={<ConfirmationRSVP />}/>
         <Route path="/event" element={<Event />}/>
