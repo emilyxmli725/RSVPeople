@@ -5,6 +5,7 @@ import Organizer from "./Pages/Organizer"
 import CreateEvent from "./Pages/CreateEvent"
 import RSVP from "./Pages/RSVP"
 import ConfirmationRSVP from "./Pages/ConfirmationRSVP"
+import ConfirmationEventCreated from "./Pages/ConfirmationEventCreated"
 import Event from "./Pages/Event"
 
 function App() {
@@ -17,6 +18,7 @@ function App() {
         <Route path="/createevent" element={<CreateEvent/>} />
         <Route path="/rsvp" element={<RSVP />} />
         <Route path="/confirmationrsvp" element={<ConfirmationRSVP />}/>
+        <Route path="/confirmationeventcreated" element={<ConfirmationEventCreated />}/>
         <Route path="/event" element={<Event />}/>
       </Routes>
     </BrowserRouter>
