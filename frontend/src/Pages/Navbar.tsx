@@ -36,7 +36,7 @@ function Navbar() {
           
           <li>
             <Link
-              to="/login.tsx"
+              to="/login"
               className="bg-[#EB9486] text-slate-900 px-4 py-2 rounded-lg hover:brightness-95 transition"
             >
               Log in
