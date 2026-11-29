@@ -20,6 +20,11 @@ export function Users() {
       const user = await signup({ email, password, firstName, lastName, role });
       setStatus(`Signed up as ${user.email}`);
       await fetchUsers();
+      setEmail("");
+      setPassword("");
+      setFirstName("");
+      setLastName("");
+      setRole("attendee");
     } catch (err) {
       setStatus(err instanceof Error ? err.message : "Error");
     }
@@ -75,10 +80,6 @@ export function Users() {
       <button onClick={handleLogin}>Log In</button>
       <button onClick={fetchUsers}>Fetch Users</button>
       <button onClick={() => updateUser(1, { firstName: "Updated" })}>Update User 1</button>
-      <button onClick={() => deleteUser(1)}>Delete User 1</button>
-      <button onClick={() => deleteUser(2)}>Delete User 2</button>
-      <button onClick={() => deleteUser(3)}>Delete User 3</button>
-      <button onClick={() => deleteUser(4)}>Delete User 4</button>
       {status && <p>{status}</p>}
       {loading && <p>Loading users...</p>}
       {error && <p>Error: {error}</p>}
