@@ -1,0 +1,9 @@
+{
+  "name": "rsvpeople",
+  "private": true,
+  "scripts": {
+    "dev:backend": "dotnet run --project backend/RSVPeople.Api.csproj",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build": "dotnet build backend/RSVPeople.Api.csproj && npm --prefix frontend run build"
+  }
+}

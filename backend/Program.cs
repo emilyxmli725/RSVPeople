@@ -16,7 +16,13 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("FrontendPolicy", policy =>
     {
-        policy.WithOrigins("http://localhost:5173", "http://127.0.0.1:5173")
+        policy.WithOrigins(
+                  "http://localhost:5173",
+                  "http://127.0.0.1:5173",
+                  "http://localhost:3000",
+                  "http://127.0.0.1:3000",
+                  "https://fall2026-comp307-group10.cs.mcgill.ca"
+              )
               .AllowAnyHeader()
               .AllowAnyMethod();
     });
