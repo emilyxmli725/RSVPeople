@@ -1,0 +1,148 @@
+@baseUrl = http://localhost:5141
+
+@organizerId = 3
+@attendeeId = 4
+@eventId = 1
+@eventCode = TEST123
+@rsvpId = 1
+
+###############################################################################
+# 1. AUTHENTICATION (/api/auth)
+###############################################################################
+
+### Signup - Organizer (note: AuthController stores role as "org" or "attendee")
+POST {{baseUrl}}/api/auth/signup
+Content-Type: application/json
+
+{
+  "email": "organizer@example.com",
+  "password": "password123",
+  "firstName": "Org",
+  "lastName": "User",
+  "role": "org"
+}
+
+### Signup - Attendee
+POST {{baseUrl}}/api/auth/signup
+Content-Type: application/json
+
+{
+  "email": "attendee@example.com",
+  "password": "password123",
+  "firstName": "Att",
+  "lastName": "User",
+  "role": "attendee"
+}
+
+### Login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "organizer@example.com",
+  "password": "password123"
+}
+
+###############################################################################
+# 2. USERS (/api/users)
+###############################################################################
+
+### Get all users
+GET {{baseUrl}}/api/users
+
+### Get user by ID
+GET {{baseUrl}}/api/users/{{organizerId}}
+
+### Update user
+PUT {{baseUrl}}/api/users/{{organizerId}}
+Content-Type: application/json
+
+{
+  "firstName": "UpdatedOrg",
+  "lastName": "User"
+}
+
+### Delete user
+DELETE {{baseUrl}}/api/users/{{attendeeId}}
+
+###############################################################################
+# 3. EVENTS (/api/event)
+###############################################################################
+
+### Get all events
+GET {{baseUrl}}/api/event
+
+### Get events by organizer ID
+GET {{baseUrl}}/api/event/organizer/organizerId?organizerId={{organizerId}}
+
+### Get event by event ID
+GET {{baseUrl}}/api/event/eventId?eventId={{eventId}}
+
+### Get event by event code
+GET {{baseUrl}}/api/event/code?eventCode={{eventCode}}
+
+### Create event
+# Note: CreateEventRequest currently requires Organizer and Rsvps fields in the payload
+POST {{baseUrl}}/api/event
+Content-Type: application/json
+
+{
+  "organizerId": {{organizerId}},
+  "eventCode": "LAUNCH01",
+  "eventName": "Launch Party",
+  "eventDesc": "Opening celebration",
+  "eventLocation": "McGill Trottier",
+  "eventDate": "2026-12-01T18:00:00Z"
+}
+
+### Update event
+PUT {{baseUrl}}/api/event/eventId?eventId={{eventId}}
+Content-Type: application/json
+
+{
+  "eventName": "Updated Event Name",
+  "eventDesc": "Updated description",
+  "eventLocation": "McConnell Engineering",
+  "eventDate": "2026-12-02T19:00:00Z"
+}
+
+### Delete event
+DELETE {{baseUrl}}/api/event/eventId?eventId={{eventId}}
+
+###############################################################################
+# 4. RSVPs (/api/rsvp)
+###############################################################################
+
+### Get all RSVPs
+GET {{baseUrl}}/api/rsvp
+
+### Get events an attendee has RSVPed to
+GET {{baseUrl}}/api/rsvp/my-events/attendeeId?attendeeId={{attendeeId}}
+
+### Get RSVPs for a specific event
+GET {{baseUrl}}/api/rsvp/eventId?eventId={{eventId}}
+
+### Create RSVP
+POST {{baseUrl}}/api/rsvp/createRsvp
+Content-Type: application/json
+
+{
+  "eventId": {{eventId}},
+  "attendeeId": {{attendeeId}},
+  "attendeeName": "Att User",
+  "contactInfo": "attendee@example.com",
+  "dietaryRestrictions": "Vegetarian"
+}
+
+### Update RSVP
+PUT {{baseUrl}}/api/rsvp/rsvpId?rsvpId={{rsvpId}}
+Content-Type: application/json
+
+{
+  "attendeeName": "Updated Attendee",
+  "contactInfo": "updated@example.com",
+  "dietaryRestrictions": "Vegan"
+}
+
+### Delete RSVP
+DELETE {{baseUrl}}/api/rsvp/rsvpId?rsvpId={{rsvpId}}

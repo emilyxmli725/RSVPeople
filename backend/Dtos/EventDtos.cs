@@ -11,9 +11,7 @@ public record CreateEventRequest(
     string EventDesc,
     [Required, MaxLength(200)] string EventLocation,
     [Required] DateTime EventDate,
-    DateTime EventCreateTime,
-    User Organizer,
-    ICollection<RSVP> Rsvps
+    DateTime EventCreateTime
 );
 
 public record UpdateEventRequest(
@@ -31,7 +29,5 @@ public record EventResponse(
     string? EventDesc,
     string EventLocation,
     DateTime EventDate,
-    DateTime EventCreateTime,
-    User Organizer,
-    ICollection<RSVP> Rsvps
+    DateTime EventCreateTime
 );
