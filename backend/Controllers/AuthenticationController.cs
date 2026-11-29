@@ -39,8 +39,6 @@ public class AuthController : ControllerBase
         await _db.SaveChangesAsync(); 
 
 
-
-
         return Ok(new UserResponse(user.Id, user.Email, user.FirstName, user.LastName, user.Role));
     }
 
