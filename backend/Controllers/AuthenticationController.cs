@@ -32,7 +32,7 @@ public class AuthController : ControllerBase
             Email = email,
             FirstName = request.FirstName.Trim(),
             LastName = request.LastName.Trim(),
-            Role = request.Role.ToLower() == "org" ? "org" : "attendee"
+            Role = string.Equals(request.Role.ToLower(), "organizer") ? "organizer" : "attendee"
         };
         user.PasswordHash = _hasher.HashPassword(user, request.Password);
         _db.Users.Add(user); 
