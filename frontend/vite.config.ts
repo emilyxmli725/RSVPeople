@@ -5,10 +5,12 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
-    port: 5173,
+    host: '0.0.0.0',
+    port: 3000,
+    allowedHosts: ['fall2026-comp307-group10.cs.mcgill.ca', 'localhost'],
     proxy: {
       '/api': {
-        target: 'http://localhost:5141',
+        target: 'http://localhost:5241',
         changeOrigin: true,
       },
     },
