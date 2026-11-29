@@ -10,7 +10,7 @@ export default defineConfig({
     allowedHosts: ['fall2026-comp307-group10.cs.mcgill.ca', 'localhost'],
     proxy: {
       '/api': {
-        target: 'http://localhost:5141',
+        target: 'http://localhost:5241',
         changeOrigin: true,
       },
     },
