@@ -5,6 +5,7 @@ using RSVPeople.Api.Models;
 using RSVPeople.Api.Dtos;
 using RSVPeople.Api.Data;
 using System.Security.Cryptography;
+using System.Diagnostics;
 
 namespace RSVPeople.Api.Controllers;
 
@@ -19,7 +20,7 @@ public class EventController : ControllerBase
         _db = db;
     }
 
-    // GET /api/events
+    // GET /api/event
     [HttpGet]
     public async Task<ActionResult<List<EventResponse>>> GetAllEvents()
     {
@@ -32,17 +33,15 @@ public class EventController : ControllerBase
                 e.EventDesc,
                 e.EventLocation,
                 e.EventDate,
-                e.EventCreateTime,
-                e.Organizer,
-                e.Rsvps
+                e.EventCreateTime
             ))
             .ToListAsync();
 
         return Ok(events);
     }
 
-    // GET /api/events/{organizerId}
-    [HttpGet("organizerId")]
+    // GET /api/event/{organizerId}
+    [HttpGet("organizer/{organizerId}")]
     public async Task<ActionResult<List<EventResponse>>> GetEventsByOrganizerId(int organizerId)
     {
         var user = await _db.Users.FindAsync(organizerId);
@@ -52,7 +51,7 @@ public class EventController : ControllerBase
             return NotFound(new { message = "User not found." });
         }
         
-        else if (user.Role != "organizer")
+        else if (user.Role != "org")
         {
             return Unauthorized(new { message = "User does not have organizer permissions." });
         }
@@ -67,17 +66,15 @@ public class EventController : ControllerBase
                 e.EventDesc,
                 e.EventLocation,
                 e.EventDate,
-                e.EventCreateTime,
-                e.Organizer,
-                e.Rsvps
+                e.EventCreateTime
             ))
             .ToListAsync();
 
         return Ok(events);
     }
 
-    // GET /api/events/{eventId}
-    [HttpGet("eventId")]
+    // GET /api/event/{eventId}
+    [HttpGet("{eventId}")]
     public async Task<ActionResult<EventResponse>> GetEventById(int eventId)
     {
         var curEvent = await _db.Events.FindAsync(eventId);
@@ -95,16 +92,14 @@ public class EventController : ControllerBase
             curEvent.EventDesc,
             curEvent.EventLocation,
             curEvent.EventDate,
-            curEvent.EventCreateTime,
-            curEvent.Organizer,
-            curEvent.Rsvps
+            curEvent.EventCreateTime
             );
 
         return Ok(newEvent);
     }
 
-    // GET /api/events/{eventCode}
-    [HttpGet("eventCode")]
+    // GET /api/event/code/{eventCode}
+    [HttpGet("code/{eventCode}")]
     public async Task<ActionResult<EventResponse>> GetEventByCode(string eventCode)
     {
         var curEvent = await _db.Events
@@ -117,9 +112,7 @@ public class EventController : ControllerBase
             e.EventDesc,
             e.EventLocation,
             e.EventDate,
-            e.EventCreateTime,
-            e.Organizer,
-            e.Rsvps
+            e.EventCreateTime
             ))
             .FirstOrDefaultAsync();
         
@@ -131,8 +124,8 @@ public class EventController : ControllerBase
         return Ok(curEvent);
     }
 
-    // POST /api/events
-    [HttpPost("createEvent")]
+    // POST /api/event
+    [HttpPost]
     public async Task<ActionResult<EventResponse>> CreateEvent(CreateEventRequest request)
     {
         var organizerId = request.OrganizerId;
@@ -143,7 +136,7 @@ public class EventController : ControllerBase
         {
             return NotFound(new { message = "Event creator not found." });
         }
-        else if (idCheck.Role != "organizer")
+        else if (idCheck.Role != "org")
         {
             return Unauthorized(new { message = "User does not have organizer permissions." });
         }
@@ -174,9 +167,7 @@ public class EventController : ControllerBase
             EventDesc = request.EventDesc.Trim(),
             EventLocation = request.EventLocation.Trim(),
             EventDate = request.EventDate,
-            EventCreateTime = DateTime.UtcNow,
-            Organizer = idCheck,
-            Rsvps = request.Rsvps
+            EventCreateTime = DateTime.UtcNow
         };
 
         _db.Events.Add(newEvent);
@@ -190,16 +181,14 @@ public class EventController : ControllerBase
             newEvent.EventDesc,
             newEvent.EventLocation,
             newEvent.EventDate,
-            newEvent.EventCreateTime,
-            newEvent.Organizer,
-            newEvent.Rsvps
+            newEvent.EventCreateTime
         );
 
         return Ok(returnEvent);
     }
 
-    // PUT /api/events/{eventId}
-    [HttpPut("eventId")]
+    // PUT /api/event/{eventId}
+    [HttpPut("{eventId}")]
     public async Task<ActionResult<EventResponse>> UpdateEvent(int eventId, UpdateEventRequest request)
     {
         var curEvent = await _db.Events.FindAsync(eventId);
@@ -239,16 +228,14 @@ public class EventController : ControllerBase
             curEvent.EventDesc,
             curEvent.EventLocation,
             curEvent.EventDate,
-            curEvent.EventCreateTime,
-            curEvent.Organizer,
-            curEvent.Rsvps
+            curEvent.EventCreateTime
         );
 
         return Ok(returnEvent);
     }
 
-    // DELETE /api/events/{eventId}
-    [HttpDelete("eventId")]
+    // DELETE /api/event/{eventId}
+    [HttpDelete("{eventId}")]
     public async Task<ActionResult> DeleteEvent(int eventId)
     {
         var curEvent = await _db.Events.FindAsync(eventId);

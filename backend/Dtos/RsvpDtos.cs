@@ -9,9 +9,7 @@ public record CreateRsvpRequest(
     [Required, MaxLength(100)] string AttendeeName,
     [Required, MaxLength(100)] string ContactInfo,
     string? DietaryRestrictions,
-    DateTime RegisteredAt,
-    Event Event,
-    User? Attendee
+    DateTime RegisteredAt
 );
 
 public record RsvpUpdateRequest(
@@ -27,7 +25,5 @@ public record RsvpResponse(
     string AttendeeName,
     string ContactInfo,
     string? DietaryRestrictions,
-    DateTime RegisteredAt,
-    Event Event,
-    User? Attendee
+    DateTime RegisteredAt
 );
