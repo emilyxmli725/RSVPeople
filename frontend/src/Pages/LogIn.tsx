@@ -1,6 +1,6 @@
 import { type SubmitEvent, useState } from "react"
 import { useAuth } from "../hooks/useUsers"
-import { useNavigate } from "react-router-dom"
+import { useNavigate, Link } from "react-router-dom"
 import Navbar from "./Navbar"
 
 function LogIn() {
@@ -11,17 +11,22 @@ function LogIn() {
   const [password, setPassword] = useState("");
   const [status, setStatus] = useState("");
   const [loggedInRole, setLoggedInRole] = useState("")
+  const [loginFailed, setLoginFailed] = useState(false)
 
     const handleLogin = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     try {
+        //send user info to backend
       const user = await login({ email, password });
       setStatus(`Logged in as ${user.email}`);
       setLoggedInRole(user.role)
+      setLoginFailed(false)
     } catch (err) {
-    setLoggedInRole("") // hide the button if a later attempt fails
-      setStatus(err instanceof Error ? err.message : "Error");
+    setLoggedInRole("") // hide the button if a later attempt fails 
+    setLoginFailed(true)
+    setStatus(err instanceof Error ? err.message : "Error");
+
     }
   };
 
@@ -67,6 +72,16 @@ function LogIn() {
 
             {/* show login status */}
             {status && <p className="text-sm">{status}</p>}
+
+            {/* offer sign up if login failed */}
+            {loginFailed && (
+            <p className="text-sm">
+                No account?{" "}
+                <Link to="/signup" className="underline font-semibold hover:text-[#EB9486]">
+                Sign up here
+                </Link>
+            </p>
+            )}
 
             {/*show a button to go back to home page for respective role*/}
             {loggedInRole && (
