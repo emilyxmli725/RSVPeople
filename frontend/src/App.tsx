@@ -7,6 +7,7 @@ import ConfirmationRSVP from "./Pages/ConfirmationRSVP"
 import ConfirmationEventCreated from "./Pages/ConfirmationEventCreated"
 import Event from "./Pages/Event"
 import SignUp from "./Pages/SignUp"
+import LogIn from "./Pages/LogIn"
 
 function App() {
   return (
@@ -20,6 +21,8 @@ function App() {
         <Route path="/confirmationeventcreated" element={<ConfirmationEventCreated />}/>
         <Route path="/event" element={<Event />}/>
         <Route path="/signup" element={<SignUp />}/>
+        <Route path="/login" element={<LogIn />}/>
+
       </Routes>
     </BrowserRouter>
   )

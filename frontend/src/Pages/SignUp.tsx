@@ -20,7 +20,8 @@ function SignUp() {
         //send user info to backend
       const user = await signup({ email, password, firstName, lastName, role })
       setStatus(`Signed up as ${user.email}`)
-      navigate(role === "organizer" ? "/organizer" : "/attendee")
+      //navigate to organizer or attendee page based on role
+      navigate(user.role === "organizer" ? "/organizer" : "/attendee")
     } catch (err) {
       setStatus(err instanceof Error ? err.message : "Error")
     }
