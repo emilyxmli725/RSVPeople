@@ -1,5 +1,6 @@
 import { useSearchParams } from "react-router-dom"
 import Navbar from "./Navbar"
+import Footer from "./Footer"
 
 function RSVP() {
   const [params] = useSearchParams()
@@ -64,7 +65,7 @@ function RSVP() {
 
         </div>
       </main>
-
+    <Footer />
     </div>
   )
 }

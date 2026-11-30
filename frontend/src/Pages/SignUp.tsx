@@ -2,6 +2,8 @@ import { type SubmitEvent, useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { useAuth } from "../hooks/useUsers"
 import Navbar from "./Navbar"
+import Footer from "./Footer"
+
 
 function SignUp() {
   const navigate = useNavigate()
@@ -19,6 +21,7 @@ function SignUp() {
     try {
         //send user info to backend
       const user = await signup({ email, password, firstName, lastName, role })
+      setStatus(`Created account as ${user.email}`);
       //navigate to organizer or attendee page based on role
       navigate(user.role === "organizer" ? "/organizer" : "/attendee")
     } catch (err) {
@@ -100,9 +103,13 @@ function SignUp() {
               Sign Up
             </button>
 
+            {/* show login status */}
+            {status && <p className="text-sm">{status}</p>}
+            
           </form>
         </div>
       </main>
+      <Footer />
     </div>
   )
 }

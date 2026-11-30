@@ -1,7 +1,7 @@
 import { useState, type SubmitEvent } from "react"
 import { useNavigate } from "react-router-dom"
 import Navbar from "./Navbar"
-
+import Footer from "./Footer"
 
 function Attendee() {
   const navigate = useNavigate()
@@ -54,6 +54,8 @@ function Attendee() {
 
         </div>
       </main>
+      <Footer />
+
 
     </div>
   )

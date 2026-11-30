@@ -37,14 +37,14 @@ function Navbar() {
           <li>
             <Link
               to="/SignUp"
-              className="bg-[#EB9486] text-slate-900 px-4 py-2 m-1 rounded-lg hover:brightness-95 transition"
+              className="font-heading bg-[#EB9486] text-slate-900 px-4 py-2 m-1 rounded-lg hover:brightness-95 transition"
             >
               Sign Up
             </Link>
             
             <Link
               to="/LogIn"
-              className="bg-[#EB9486] text-slate-900 px-4 py-2 m-1 rounded-lg hover:brightness-95 transition"
+              className="font-heading bg-[#EB9486] text-slate-900 px-4 py-2 m-1 rounded-lg hover:brightness-95 transition"
             >
               Log In
             </Link>
