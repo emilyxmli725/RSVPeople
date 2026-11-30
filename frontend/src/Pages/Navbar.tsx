@@ -36,10 +36,17 @@ function Navbar() {
           
           <li>
             <Link
-              to="/"
-              className="bg-[#EB9486] text-slate-900 px-4 py-2 rounded-lg hover:brightness-95 transition"
+              to="/SignUp"
+              className="bg-[#EB9486] text-slate-900 px-4 py-2 m-1 rounded-lg hover:brightness-95 transition"
             >
-              Log in
+              Sign Up
+            </Link>
+            
+            <Link
+              to="/LogIn"
+              className="bg-[#EB9486] text-slate-900 px-4 py-2 m-1 rounded-lg hover:brightness-95 transition"
+            >
+              Log In
             </Link>
           </li>
         </ul>
