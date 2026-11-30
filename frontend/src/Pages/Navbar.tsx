@@ -28,7 +28,7 @@ function Navbar() {
   return (
     <nav className="bg-[#6154A0] text-white shadow-md">
       <div className="max-w-screen-2xl mx-auto px-6 py-4 flex items-center justify-between">
-        <Link to="/" className="text-xl font-bold tracking-tight">
+        <Link to="/" className="font-heading text-xl font-bold tracking-tight">
           RSVPeople
         </Link>
 
@@ -37,14 +37,14 @@ function Navbar() {
           <li>
             <Link
               to="/SignUp"
-              className="bg-[#EB9486] text-slate-900 px-4 py-2 m-1 rounded-lg hover:brightness-95 transition"
+              className="font-heading bg-[#EB9486] text-slate-900 px-4 py-2 m-1 rounded-lg hover:brightness-95 transition"
             >
               Sign Up
             </Link>
             
             <Link
               to="/LogIn"
-              className="bg-[#EB9486] text-slate-900 px-4 py-2 m-1 rounded-lg hover:brightness-95 transition"
+              className="font-heading bg-[#EB9486] text-slate-900 px-4 py-2 m-1 rounded-lg hover:brightness-95 transition"
             >
               Log In
             </Link>

@@ -1,6 +1,7 @@
 import confetti from "canvas-confetti"
 import {type SubmitEvent } from "react"
 import Navbar from "./Navbar"
+import Footer from "./Footer"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -69,6 +70,7 @@ return (
         </CardContent>
       </Card>
     </main>
+    <Footer />
   </div>
 )
 }
