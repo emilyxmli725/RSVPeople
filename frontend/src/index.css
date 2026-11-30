@@ -6,7 +6,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-heading: var(--font-sans);
+    --font-heading: "Darumadrop One", cursive;
     --font-sans: 'Figtree Variable', sans-serif;
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
@@ -127,4 +127,8 @@
   html {
     @apply font-sans;
     }
+  h1 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+  }
 }
