@@ -220,4 +220,25 @@ public class RSVPController : ControllerBase
 
         return NoContent();
     }
+
+    // GET /api/rsvp/mine/{attendeeId}
+    [HttpGet("mine/{attendeeId}")]
+    public async Task<ActionResult<List<MyRsvpResponse>>> GetMyRsvps(int attendeeId)
+    {
+        var list = await _db.Rsvps
+            .Where(r => r.AttendeeId == attendeeId)
+            .OrderBy(r => r.Event.EventDate)
+            .Select(r => new MyRsvpResponse(
+                r.RsvpId,
+                r.EventId,
+                r.Event.EventName,
+                r.Event.EventLocation,
+                r.Event.EventDate,
+                r.AttendeeName,
+                r.ContactInfo,
+                r.DietaryRestrictions))
+            .ToListAsync();
+
+        return Ok(list);
+    }
 }

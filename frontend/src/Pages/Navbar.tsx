@@ -5,7 +5,7 @@ function Navbar() {
   const { user } = useCurrentUser()
 
   const homePath = !user ? "/" : user.role === "organizer" ? "/organizer" : "/attendee"
-  const managePath = !user ? "/" : user.role === "organizer" ? "/manage" : "managersvps"
+  const managePath = !user ? "/" : user.role === "organizer" ? "/manage" : "/managersvps"
 
 
   return (
