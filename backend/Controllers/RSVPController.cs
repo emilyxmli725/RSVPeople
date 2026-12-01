@@ -42,7 +42,7 @@ public class RSVPController : ControllerBase
 
     // GET /api/rsvp/my-events/{attendeeID}
     [HttpGet("my-events/{attendeeId}")]
-    public async Task<ActionResult<List<EventResponse>>> GetEventsByAttendeeId(int attendeeId)
+    public async Task<ActionResult<List<RsvpResponse>>> GetEventsByAttendeeId(int attendeeId)
     {
         var attendee = await _db.Users.FindAsync(attendeeId);
 
@@ -51,27 +51,22 @@ public class RSVPController : ControllerBase
             return NotFound(new { message = "User not found."});
         }
 
-        var eventIds = await _db.Rsvps
+        var eventList = await _db.Rsvps
             .Where(r => r.AttendeeId == attendeeId)
-            .Select(r => r.EventId)
+            .OrderBy(r => r.Event.EventDate)
+            .Select(r => new RsvpResponse(
+                r.RsvpId,
+                r.EventId,
+                r.AttendeeId,
+                r.AttendeeName,
+                r.ContactInfo,
+                r.DietaryRestrictions,
+                r.RegisteredAt
+            ))
             .Distinct()
             .ToListAsync();
 
-        var attendeeEvents = await _db.Events
-            .Where(e => eventIds.Contains(e.EventId))
-            .Select(e => new EventResponse(
-                e.EventId,
-                e.OrganizerId,
-                e.EventCode,
-                e.EventName,
-                e.EventDesc,
-                e.EventLocation,
-                e.EventDate,
-                e.EventCreateTime
-            ))
-            .ToListAsync();
-
-        return Ok(attendeeEvents);
+        return Ok(eventList);
     }
 
     // GET /api/rsvp/event/{eventId}
@@ -219,26 +214,5 @@ public class RSVPController : ControllerBase
         await _db.SaveChangesAsync();
 
         return NoContent();
-    }
-
-    // GET /api/rsvp/mine/{attendeeId}
-    [HttpGet("mine/{attendeeId}")]
-    public async Task<ActionResult<List<MyRsvpResponse>>> GetMyRsvps(int attendeeId)
-    {
-        var list = await _db.Rsvps
-            .Where(r => r.AttendeeId == attendeeId)
-            .OrderBy(r => r.Event.EventDate)
-            .Select(r => new MyRsvpResponse(
-                r.RsvpId,
-                r.EventId,
-                r.Event.EventName,
-                r.Event.EventLocation,
-                r.Event.EventDate,
-                r.AttendeeName,
-                r.ContactInfo,
-                r.DietaryRestrictions))
-            .ToListAsync();
-
-        return Ok(list);
     }
 }

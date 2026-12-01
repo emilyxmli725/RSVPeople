@@ -17,17 +17,6 @@ public record RsvpUpdateRequest(
     string? DietaryRestrictions
 );
 
-public record MyRsvpResponse(
-    int RsvpId,
-    int EventId,
-    string EventName,
-    string EventLocation,
-    DateTime EventDate,
-    string AttendeeName,
-    string ContactInfo,
-    string? DietaryRestrictions
-);
-
 public record RsvpResponse(
     int RsvpId,
     int EventId,
