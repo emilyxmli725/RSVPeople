@@ -3,16 +3,18 @@ import { useAuth } from "../hooks/useUsers"
 import { useNavigate, Link } from "react-router-dom"
 import Navbar from "./Navbar"
 import Footer from "./Footer"
+import { useCurrentUser } from "@/hooks/AuthContext"
 
 
 function LogIn() {
   const { login } = useAuth()
   const navigate = useNavigate()
+  const { setUser } = useCurrentUser()
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [status, setStatus] = useState("");
-  const [loggedInRole, setLoggedInRole] = useState("")
+  //const [loggedInRole, setLoggedInRole] = useState("")
   const [loginFailed, setLoginFailed] = useState(false)
 
     const handleLogin = async (e: SubmitEvent<HTMLFormElement>) => {
@@ -21,11 +23,13 @@ function LogIn() {
     try {
         //send user info to backend
       const user = await login({ email, password });
+      setUser(user)
       setStatus(`Logged in as ${user.email}`);
-      setLoggedInRole(user.role)
+      navigate(user.role === "organizer" ? "/organizer" : "/attendee")
+      //setLoggedInRole(user.role)
       setLoginFailed(false)
     } catch (err) {
-    setLoggedInRole("") // hide the button if a later attempt fails 
+    //setLoggedInRole("") // hide the button if a later attempt fails 
     setLoginFailed(true)
     setStatus(err instanceof Error ? err.message : "Error");
 
@@ -84,18 +88,6 @@ function LogIn() {
                 </Link>
             </p>
             )}
-
-            {/*show a button to go back to home page for respective role*/}
-            {loggedInRole && (
-            <button
-                type="button"
-                onClick={() => navigate(loggedInRole === "organizer" ? "/organizer" : "/attendee")}
-                className="bg-[#EB9486] text-slate-900 font-semibold hover:brightness-95 p-2 rounded transition"
-            >
-                Go to my home page
-            </button>
-            )}
-
 
           </form>
         </div>
