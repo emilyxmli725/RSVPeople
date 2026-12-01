@@ -57,11 +57,6 @@ public class RSVPController : ControllerBase
             .Distinct()
             .ToListAsync();
 
-        if (!eventIds.Any())
-        {
-            return NotFound(new { message = "Events not found."});
-        }
-
         var attendeeEvents = await _db.Events
             .Where(e => eventIds.Contains(e.EventId))
             .Select(e => new EventResponse(
@@ -124,14 +119,23 @@ public class RSVPController : ControllerBase
 
         if (string.IsNullOrEmpty(name))
         {
-            return NotFound(new { messagge = "Attendee Name not found." });
+            return NotFound(new { message = "Attendee Name not found." });
         }
 
         var contact = request.ContactInfo.Trim();
 
         if (string.IsNullOrEmpty(contact))
         {
-            return NotFound(new { messagge = "Contact Info not found." });
+            return NotFound(new { message = "Contact Info not found." });
+        }
+
+        if (request.AttendeeId is int aid)
+{
+            if (!await _db.Users.AnyAsync(u => u.Id == aid))
+                return BadRequest(new { message = "Attendee account not found." });
+
+            if (await _db.Rsvps.AnyAsync(r => r.EventId == request.EventId && r.AttendeeId == aid))
+                return Conflict(new { message = "You've already RSVP'd to this event." });
         }
 
         var newRsvp = new RSVP{
@@ -139,7 +143,7 @@ public class RSVPController : ControllerBase
             AttendeeId = request.AttendeeId,
             AttendeeName = name,
             ContactInfo = contact,
-            DietaryRestrictions = request.DietaryRestrictions,
+            DietaryRestrictions = string.IsNullOrWhiteSpace(request.DietaryRestrictions) ? null : request.DietaryRestrictions.Trim(),
             RegisteredAt = DateTime.UtcNow
         };
 

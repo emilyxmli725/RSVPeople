@@ -2,11 +2,18 @@ import { useState, type SubmitEvent } from "react"
 import { useNavigate } from "react-router-dom"
 import Navbar from "./Navbar"
 import Footer from "./Footer"
+import { Navigate } from "react-router-dom"
+import { useCurrentUser } from "../hooks/AuthContext"
+import { useMyRsvpEvents } from "../hooks/useRsvps"
 
 function Attendee() {
   const navigate = useNavigate()
   const [code, setCode] = useState("")
+  const { user } = useCurrentUser()
+  const { events, loading } = useMyRsvpEvents(user?.id)
 
+
+  if (!user) return <Navigate to="/login" replace />
   function handleRsvp(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault()
     navigate(`/rsvp?code=${encodeURIComponent(code)}`)
@@ -24,11 +31,22 @@ function Attendee() {
 
           <div className="p-6 bg-[#6154A0] text-white rounded-lg shadow-md min-w-64">
             <h2 className="text-xl font-semibold mb-3">Registered Events</h2>
-            <ul className="list-disc list-inside space-y-1">
-              <li>Event 1</li>
-              <li>Event 2</li>
-              <li>Event 3</li>
-            </ul>
+            {loading ? (
+              <p>Loading…</p>
+            ) : events.length === 0 ? (
+              <p>No events yet. RSVP with a code!</p>
+            ) : (
+              <ul className="max-h-64 space-y-3 overflow-y-auto">
+                {events.map((ev) => (
+                  <li key={ev.eventId} className="rounded bg-white/10 p-3">
+                    <div className="font-semibold">{ev.eventName}</div>
+                    <div className="text-sm">
+                      {new Date(ev.eventDate).toLocaleString()} · {ev.eventLocation}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
 
           <div className="p-6 bg-[#7D7ABC] text-white rounded-lg shadow-md min-w-64">

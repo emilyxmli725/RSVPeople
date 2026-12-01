@@ -10,37 +10,67 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 
+import { Navigate } from "react-router-dom"
+import { useCurrentUser } from "../hooks/AuthContext"
+import { useEvents } from "../hooks/useEvents"
+
 function Organizer() {
+  const { user } = useCurrentUser()
+  const { events, loading } = useEvents(user?.id)
+  if (!user) return <Navigate to="/login" replace />
   return (
     <div className="min-h-screen flex flex-col bg-[#fbf5dc] text-slate-900">
       <Navbar />
 
       <main className="flex-1 flex flex-col items-center justify-center px-6 py-10">
-        <h1 className="text-4xl font-bold mb-8 text-[#6154A0]">My Events</h1>
+        <h1 className="text-5xl font-bold mb-10 text-[#6154A0]">My Events</h1>
 
-        <div className="flex flex-col md:flex-row gap-6">
-          <Card className="min-w-64 border-0 bg-[#6154A0] text-white shadow-md">
+        <div className="grid w-full max-w-5xl gap-8 md:grid-cols-2">
+          <Card className="min-h-80 border-0 bg-[#6154A0] text-white shadow-md rounded-xl p-4">
             <CardHeader>
-              <CardTitle className="text-xl font-semibold">Manage Events</CardTitle>
+              <CardTitle className="text-2xl font-semibold">Manage Events</CardTitle>
             </CardHeader>
-            <CardContent>
-              <ul className="list-disc list-inside space-y-1">
-                <li>Event 1</li>
-                <li>Event 2</li>
-                <li>Event 3</li>
-              </ul>
+            <CardContent className="flex-1">
+              {loading ? (
+                <p>Loading…</p>
+              ) : events.length === 0 ? (
+                <p>No events yet. Create your first one!</p>
+              ) : (
+                <ul className="max-h-64 space-y-3 overflow-y-auto">
+                  {events.map((ev) => (
+                    <li key={ev.eventId} className="rounded bg-white/10 p-3">
+                      <div className="font-semibold">{ev.eventName}</div>
+                      <div className="text-sm">
+                        {new Date(ev.eventDate).toLocaleString()} · {ev.eventLocation}
+                      </div>
+                      <div className="text-sm">
+                        Code: <span className="font-mono">{ev.eventCode}</span>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </CardContent>
+            <CardFooter>
+              <Link
+                to="/manage"
+                className="w-full rounded bg-[#EB9486] py-3 text-center text-lg font-semibold text-slate-900 transition hover:brightness-95">
+                View & Edit Events
+              </Link>
+            </CardFooter>
           </Card>
 
-          <Card className="min-w-64 border-0 bg-[#7D7ABC] text-white shadow-md">
+          <Card className="min-h-80 border-0 bg-[#7D7ABC] text-white shadow-md rounded-xl p-4">
             <CardHeader>
-              <CardTitle className="text-xl font-semibold">Create Event!</CardTitle>
+              <CardTitle className="text-2xl font-semibold">Create Event!</CardTitle>
             </CardHeader>
+            <CardContent className="flex-1 text-lg">
+              Set up a new event and share its code with attendees.
+            </CardContent>
             <CardFooter>
               <Link
                 to="/event"
-                className="rounded bg-[#EB9486] p-2 font-semibold text-slate-900 transition hover:brightness-95"
-              >
+                className="w-full rounded bg-[#EB9486] py-3 text-center text-lg font-semibold text-slate-900 transition hover:brightness-95">
                 Let's go!
               </Link>
             </CardFooter>

@@ -51,7 +51,7 @@ public class EventController : ControllerBase
             return NotFound(new { message = "User not found." });
         }
         
-        else if (user.Role != "org")
+        else if (user.Role != "organizer")
         {
             return Unauthorized(new { message = "User does not have organizer permissions." });
         }
@@ -102,8 +102,9 @@ public class EventController : ControllerBase
     [HttpGet("code/{eventCode}")]
     public async Task<ActionResult<EventResponse>> GetEventByCode(string eventCode)
     {
+        var code = eventCode.Trim().ToUpper();
         var curEvent = await _db.Events
-            .Where(e => e.EventCode == eventCode)
+            .Where(e => e.EventCode == code)
             .Select(e => new EventResponse(
                 e.EventId,
                 e.OrganizerId,
@@ -136,7 +137,7 @@ public class EventController : ControllerBase
         {
             return NotFound(new { message = "Event creator not found." });
         }
-        else if (idCheck.Role != "org")
+        else if (idCheck.Role != "organizer")
         {
             return Unauthorized(new { message = "User does not have organizer permissions." });
         }
@@ -164,7 +165,7 @@ public class EventController : ControllerBase
             OrganizerId = organizerId,
             EventCode = code.Trim(),
             EventName = request.EventName.Trim(),
-            EventDesc = request.EventDesc.Trim(),
+            EventDesc = request.EventDesc?.Trim(),
             EventLocation = request.EventLocation.Trim(),
             EventDate = request.EventDate,
             EventCreateTime = DateTime.UtcNow
