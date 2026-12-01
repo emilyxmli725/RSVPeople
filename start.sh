@@ -7,7 +7,8 @@ BACKEND_PID=$!
 
 trap "kill $BACKEND_PID 2>/dev/null || true" EXIT
 
-echo "Starting React Frontend on port 3000..."
+echo "Building and serving React Frontend on port 3000..."
 cd frontend
 npm install
-npm run dev
+npm run build
+npm run preview
