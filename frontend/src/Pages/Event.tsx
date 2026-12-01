@@ -18,7 +18,8 @@ function Event() {
   const [name, setName] = useState("")
   const [description, setDescription] = useState("")
   const [location, setLocation] = useState("")
-  const [date, setDate] = useState("")
+  const [eventDate, setEventDate] = useState("")
+  const [eventTime, setEventTime] = useState("18:00")
   const [status, setStatus] = useState("")
 
   if (!user) return <Navigate to="/login" replace /> 
@@ -31,7 +32,7 @@ function Event() {
         eventName: name,
         eventDesc: description,
         eventLocation: location,
-        eventDate: new Date(date).toISOString(),
+        eventDate: new Date(`${eventDate}T${eventTime || "00:00"}`).toISOString(),
       })
       confetti({ particleCount: 120, spread: 80, origin: { y: 0.7 } })
       navigate("/confirmationeventcreated", { state: { code: created.eventCode, name: created.eventName } })
@@ -78,9 +79,29 @@ function Event() {
                 <Input id="location" placeholder="Where is your event happening?" required className={fieldStyle} value={location} onChange={(e) => setLocation(e.target.value)}/>
               </div>
 
-              <div className="flex flex-col gap-2">
-                <Label htmlFor="date">Date and time</Label>
-                <Input id="date" type="datetime-local" required className={fieldStyle} value={date} onChange={(e) => setDate(e.target.value)}/>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="flex flex-col gap-2 min-w-0">
+                  <Label htmlFor="event-date">Date</Label>
+                  <Input
+                    id="event-date"
+                    type="date"
+                    required
+                    className={`${fieldStyle} w-full min-w-0 max-w-full appearance-none text-base`}
+                    value={eventDate}
+                    onChange={(e) => setEventDate(e.target.value)}
+                  />
+                </div>
+                <div className="flex flex-col gap-2 min-w-0">
+                  <Label htmlFor="event-time">Time</Label>
+                  <Input
+                    id="event-time"
+                    type="time"
+                    required
+                    className={`${fieldStyle} w-full min-w-0 max-w-full appearance-none text-base`}
+                    value={eventTime}
+                    onChange={(e) => setEventTime(e.target.value)}
+                  />
+                </div>
               </div>
 
               <Button

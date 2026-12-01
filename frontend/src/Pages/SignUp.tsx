@@ -21,10 +21,15 @@ function SignUp() {
   const handleSignup = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault() // stops the page from reloading
     try {
-        //send user info to backend
+      //send user info to backend
       const user = await signup({ email, password, firstName, lastName, role })
       setUser(user)
-      setStatus(`Created account as ${user.email}`);
+      setFirstName("")
+      setLastName("")
+      setEmail("")
+      setPassword("")
+      setRole("")
+      setStatus("")
       //navigate to organizer or attendee page based on role
       navigate(user.role === "organizer" ? "/organizer" : "/attendee")
     } catch (err) {
@@ -43,11 +48,12 @@ function SignUp() {
         <h1 className="text-4xl font-bold mb-8 text-[#6154A0]">Sign Up</h1>
 
         <div className="w-full max-w-xl px-10 py-12 bg-[#7D7ABC] text-white rounded-lg shadow-md">
-          <form onSubmit={handleSignup} className="flex flex-col gap-5 w-full">
+          <form onSubmit={handleSignup} autoComplete="off" className="flex flex-col gap-5 w-full">
             <div className="flex flex-col sm:flex-row gap-5">
               <input
                 type="text"
-                name="firstName"
+                name="signup_first_name"
+                autoComplete="off"
                 placeholder="First name"
                 required
                 value={firstName}
@@ -56,7 +62,8 @@ function SignUp() {
               />
               <input
                 type="text"
-                name="lastName"
+                name="signup_last_name"
+                autoComplete="off"
                 placeholder="Last name"
                 required
                 value={lastName}
@@ -67,7 +74,8 @@ function SignUp() {
 
             <input
               type="email"
-              name="email"
+              name="signup_email"
+              autoComplete="off"
               placeholder="Email"
               required
               value={email}
@@ -77,7 +85,8 @@ function SignUp() {
 
             <input
               type="password"
-              name="password"
+              name="signup_password"
+              autoComplete="new-password"
               placeholder="Password"
               required
               value={password}

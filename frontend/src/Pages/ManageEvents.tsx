@@ -8,7 +8,7 @@ import { fetchRsvpsForEvent, type RsvpItem } from "../hooks/useRsvps"
 import ConfirmDialog from "../components/ConfirmDialog"
 import CopyCodeButton from "../components/CopyCodeButton"
 
-const field = "w-full p-2 rounded bg-[#9BD4CB] text-slate-900 focus:outline-none focus:ring-2 focus:ring-white"
+const field = "w-full min-w-0 max-w-full appearance-none text-base p-2 rounded bg-[#9BD4CB] text-slate-900 focus:outline-none focus:ring-2 focus:ring-white"
 const btn = "rounded px-4 py-2 font-semibold text-slate-900 hover:brightness-95"
 
 function EventRow({ ev, onChanged }: { ev: EventItem; onChanged: () => void }) {
