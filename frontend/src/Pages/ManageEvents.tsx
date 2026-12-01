@@ -5,12 +5,15 @@ import Footer from "./Footer"
 import { useCurrentUser } from "../hooks/AuthContext"
 import { useEvents, updateEvent, deleteEvent, type EventItem } from "../hooks/useEvents"
 import { fetchRsvpsForEvent, type RsvpItem } from "../hooks/useRsvps"
+import ConfirmDialog from "../components/ConfirmDialog"
+import CopyCodeButton from "../components/CopyCodeButton"
 
 const field = "w-full p-2 rounded bg-[#9BD4CB] text-slate-900 focus:outline-none focus:ring-2 focus:ring-white"
 const btn = "rounded px-4 py-2 font-semibold text-slate-900 hover:brightness-95"
 
 function EventRow({ ev, onChanged }: { ev: EventItem; onChanged: () => void }) {
   const [editing, setEditing] = useState(false)
+  const [confirmingDelete, setConfirmingDelete] = useState(false)
   const [rsvps, setRsvps] = useState<RsvpItem[] | null>(null)
   const [showRsvps, setShowRsvps] = useState(false)
   const [error, setError] = useState("")
@@ -53,7 +56,7 @@ function EventRow({ ev, onChanged }: { ev: EventItem; onChanged: () => void }) {
   }
 
   const remove = () => {
-    if (!window.confirm(`Delete "${ev.eventName}" and its RSVPs?`)) return
+    setConfirmingDelete(false)
     run(async () => {
       await deleteEvent(ev.eventId)
       onChanged()
@@ -81,12 +84,15 @@ function EventRow({ ev, onChanged }: { ev: EventItem; onChanged: () => void }) {
             <div>
               <h2 className="text-2xl font-semibold">{ev.eventName}</h2>
               <p className="text-sm">{new Date(ev.eventDate).toLocaleString()} · {ev.eventLocation}</p>
-              <p className="text-sm">Code: <span className="font-mono text-lg tracking-widest">{ev.eventCode}</span></p>
+              <p className="text-sm flex items-center">
+                Code: <span className="font-mono text-lg tracking-widest ml-1">{ev.eventCode}</span>
+                <CopyCodeButton code={ev.eventCode} />
+              </p>
               {ev.eventDesc && <p className="mt-2 whitespace-pre-wrap">{ev.eventDesc}</p>}
             </div>
             <div className="flex gap-2">
               <button onClick={() => setEditing(true)} className={`${btn} bg-[#9BD4CB]`}>Edit</button>
-              <button onClick={remove} className={`${btn} bg-[#EB9486]`}>Delete</button>
+              <button onClick={() => setConfirmingDelete(true)} className={`${btn} bg-[#EB9486]`}>Delete</button>
             </div>
           </div>
 
@@ -109,6 +115,14 @@ function EventRow({ ev, onChanged }: { ev: EventItem; onChanged: () => void }) {
         </>
       )}
       {error && <p className="mt-3 text-sm">{error}</p>}
+      <ConfirmDialog
+        open={confirmingDelete}
+        title="Delete Event"
+        message={`Delete "${ev.eventName}" and all of its RSVPs?`}
+        confirmLabel="Delete"
+        onConfirm={remove}
+        onCancel={() => setConfirmingDelete(false)}
+      />
     </li>
   )
 }

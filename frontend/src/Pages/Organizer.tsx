@@ -13,6 +13,7 @@ import {
 import { Navigate } from "react-router-dom"
 import { useCurrentUser } from "../hooks/AuthContext"
 import { useEvents } from "../hooks/useEvents"
+import CopyCodeButton from "../components/CopyCodeButton"
 
 function Organizer() {
   const { user } = useCurrentUser()
@@ -43,8 +44,9 @@ function Organizer() {
                       <div className="text-sm">
                         {new Date(ev.eventDate).toLocaleString()} · {ev.eventLocation}
                       </div>
-                      <div className="text-sm">
-                        Code: <span className="font-mono">{ev.eventCode}</span>
+                      <div className="text-sm flex items-center">
+                        Code: <span className="font-mono ml-1">{ev.eventCode}</span>
+                        <CopyCodeButton code={ev.eventCode} />
                       </div>
                     </li>
                   ))}

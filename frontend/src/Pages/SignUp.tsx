@@ -1,6 +1,7 @@
 import { type SubmitEvent, useState } from "react"
-import { useNavigate } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import { useAuth } from "../hooks/useUsers"
+import { useCurrentUser } from "../hooks/AuthContext"
 import Navbar from "./Navbar"
 import Footer from "./Footer"
 
@@ -8,6 +9,7 @@ import Footer from "./Footer"
 function SignUp() {
   const navigate = useNavigate()
   const { signup } = useAuth()
+  const { setUser } = useCurrentUser()
 
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
@@ -21,6 +23,7 @@ function SignUp() {
     try {
         //send user info to backend
       const user = await signup({ email, password, firstName, lastName, role })
+      setUser(user)
       setStatus(`Created account as ${user.email}`);
       //navigate to organizer or attendee page based on role
       navigate(user.role === "organizer" ? "/organizer" : "/attendee")
@@ -105,6 +108,13 @@ function SignUp() {
 
             {/* show login status */}
             {status && <p className="text-sm">{status}</p>}
+
+            <p className="text-sm">
+              Already have an account?{" "}
+              <Link to="/login" className="underline font-semibold hover:text-[#EB9486]">
+                Log in here
+              </Link>
+            </p>
             
           </form>
         </div>

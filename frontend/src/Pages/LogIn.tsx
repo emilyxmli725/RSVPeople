@@ -14,8 +14,6 @@ function LogIn() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [status, setStatus] = useState("");
-  //const [loggedInRole, setLoggedInRole] = useState("")
-  const [loginFailed, setLoginFailed] = useState(false)
 
     const handleLogin = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -26,11 +24,7 @@ function LogIn() {
       setUser(user)
       setStatus(`Logged in as ${user.email}`);
       navigate(user.role === "organizer" ? "/organizer" : "/attendee")
-      //setLoggedInRole(user.role)
-      setLoginFailed(false)
     } catch (err) {
-    //setLoggedInRole("") // hide the button if a later attempt fails 
-    setLoginFailed(true)
     setStatus(err instanceof Error ? err.message : "Error");
 
     }
@@ -79,15 +73,12 @@ function LogIn() {
             {/* show login status */}
             {status && <p className="text-sm">{status}</p>}
 
-            {/* offer sign up if login failed */}
-            {loginFailed && (
             <p className="text-sm">
-                No account?{" "}
-                <Link to="/signup" className="underline font-semibold hover:text-[#EB9486]">
+              Don't have an account?{" "}
+              <Link to="/signup" className="underline font-semibold hover:text-[#EB9486]">
                 Sign up here
-                </Link>
+              </Link>
             </p>
-            )}
 
           </form>
         </div>

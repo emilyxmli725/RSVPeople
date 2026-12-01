@@ -1,4 +1,5 @@
 import { Link, useLocation } from "react-router-dom"
+import CopyCodeButton from "../components/CopyCodeButton"
 
 function ConfirmationEventCreated() {
   const { state } = useLocation() as { state?: { code: string; name: string } }
@@ -9,7 +10,10 @@ function ConfirmationEventCreated() {
         <>
           <p className="text-xl">{state.name}</p>
           <p>Share this code with your attendees:</p>
-          <p className="font-mono text-5xl tracking-widest">{state.code}</p>
+          <div className="flex items-center gap-2">
+            <p className="font-mono text-5xl tracking-widest">{state.code}</p>
+            <CopyCodeButton code={state.code} />
+          </div>
         </>
       )}
       <Link to="/organizer" className="rounded bg-[#EB9486] px-6 py-3 font-semibold">

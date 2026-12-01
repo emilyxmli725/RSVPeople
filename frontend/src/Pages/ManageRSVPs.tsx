@@ -4,12 +4,14 @@ import Navbar from "./Navbar"
 import Footer from "./Footer"
 import { useCurrentUser } from "../hooks/AuthContext"
 import { useMyRsvps, updateRsvp, deleteRsvp, type MyRsvp } from "../hooks/useRsvps"
+import ConfirmDialog from "../components/ConfirmDialog"
 
 const field = "w-full p-2 rounded bg-[#9BD4CB] text-slate-900 placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-white"
 const btn = "rounded px-4 py-2 font-semibold text-slate-900 hover:brightness-95"
 
 function RsvpRow({ r, onChanged }: { r: MyRsvp; onChanged: () => void }) {
   const [editing, setEditing] = useState(false)
+  const [confirmingCancel, setConfirmingCancel] = useState(false)
   const [error, setError] = useState("")
   const [form, setForm] = useState({
     attendeeName: r.attendeeName,
@@ -36,7 +38,7 @@ function RsvpRow({ r, onChanged }: { r: MyRsvp; onChanged: () => void }) {
   }
 
   const cancel = () => {
-    if (!window.confirm(`Cancel your RSVP to "${r.eventName}"?`)) return
+    setConfirmingCancel(false)
     run(async () => {
       await deleteRsvp(r.rsvpId)
       onChanged()
@@ -72,11 +74,20 @@ function RsvpRow({ r, onChanged }: { r: MyRsvp; onChanged: () => void }) {
           </div>
           <div className="flex gap-2">
             <button onClick={() => setEditing(true)} className={`${btn} bg-[#9BD4CB]`}>Edit</button>
-            <button onClick={cancel} className={`${btn} bg-[#EB9486]`}>Cancel RSVP</button>
+            <button onClick={() => setConfirmingCancel(true)} className={`${btn} bg-[#EB9486]`}>Cancel RSVP</button>
           </div>
         </div>
       )}
       {error && <p className="mt-3 text-sm">{error}</p>}
+      <ConfirmDialog
+        open={confirmingCancel}
+        title="Cancel RSVP"
+        message={`Cancel your RSVP to "${r.eventName}"?`}
+        confirmLabel="Cancel RSVP"
+        cancelLabel="Keep RSVP"
+        onConfirm={cancel}
+        onCancel={() => setConfirmingCancel(false)}
+      />
     </li>
   )
 }
