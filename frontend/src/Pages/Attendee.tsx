@@ -1,6 +1,6 @@
 import { useState, type SubmitEvent } from "react"
 import { useNavigate, Link, Navigate } from "react-router-dom"
-import Navbar from "./Navbar"
+import AttendeeNavbar from "./AttendeeNavbar"
 import Footer from "./Footer"
 import { useCurrentUser } from "../hooks/AuthContext"
 import { useMyRsvpEvents } from "../hooks/useRsvps"
@@ -20,10 +20,10 @@ function Attendee() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#fbf5dc] text-slate-900">
-      <Navbar />
+      <AttendeeNavbar />
 
       <main className="flex-1 flex flex-col items-center justify-center px-6 py-10">
-        <h1 className="text-5xl font-bold mb-10 text-[#6154A0]">My Events</h1>
+        <h1 className="text-5xl font-bold mb-10 text-[#6154A0]">Attendee Home</h1>
 
         <div className="grid w-full max-w-5xl gap-8 md:grid-cols-2">
 

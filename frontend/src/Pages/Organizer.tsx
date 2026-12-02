@@ -1,4 +1,4 @@
-import Navbar from "./Navbar"
+import Navbar from "./OrganizerNavbar"
 import Footer from "./Footer"
 import TodoPopup from "./ToDoPopup"
 import { Link } from "react-router-dom"
@@ -24,7 +24,7 @@ function Organizer() {
       <Navbar />
 
       <main className="flex-1 flex flex-col items-center justify-center px-6 py-10">
-        <h1 className="text-5xl font-bold mb-10 text-[#6154A0]">My Events</h1>
+        <h1 className="text-5xl font-bold mb-10 text-[#6154A0]">Organizer Home</h1>
 
         <div className="grid w-full max-w-5xl gap-8 md:grid-cols-2">
           <Card className="min-h-80 border-0 bg-[#6154A0] text-white shadow-md rounded-xl p-4">

@@ -1,7 +1,7 @@
 import { type SubmitEvent, useState } from "react"
 import { useAuth } from "../hooks/useUsers"
 import { useNavigate, Link } from "react-router-dom"
-import Navbar from "./Navbar"
+import Navbar from "./OrganizerNavbar"
 import Footer from "./Footer"
 import { useCurrentUser } from "@/hooks/AuthContext"
 

@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "react-router-dom"
 import { useCurrentUser } from "../hooks/AuthContext"
 
-function Navbar() {
+function OrganizerNavbar() {
   const { user, setUser } = useCurrentUser()
   const navigate = useNavigate()
 
@@ -36,7 +36,7 @@ function Navbar() {
               <Link
                 to={managePath}
                 className="font-heading px-4 py-2 rounded-lg hover:bg-white/10 transition">
-                My Events
+                Manage Events
               </Link>
             </li>
           )}
@@ -63,4 +63,4 @@ function Navbar() {
   )
 }
 
-export default Navbar
+export default OrganizerNavbar

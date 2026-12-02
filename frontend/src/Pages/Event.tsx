@@ -1,5 +1,5 @@
 import confetti from "canvas-confetti"
-import Navbar from "./Navbar"
+import OrganizerNavbar from "./OrganizerNavbar"
 import Footer from "./Footer"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -45,7 +45,7 @@ function Event() {
     "rounded-sm border-0 bg-[#9BD4CB] text-slate-900 placeholder:text-slate-600 focus-visible:ring-2 focus-visible:ring-white"
   return (
     <div className="min-h-screen flex flex-col bg-[#fbf5dc] text-slate-900">
-      <Navbar />
+      <OrganizerNavbar />
 
       <main className="flex-1 flex flex-col items-center justify-center px-6 py-10">
         <h1 className="text-4xl font-bold mb-8 text-[#6154A0]">Create Event</h1>

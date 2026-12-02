@@ -2,7 +2,7 @@ import { type SubmitEvent, useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import { useAuth } from "../hooks/useUsers"
 import { useCurrentUser } from "../hooks/AuthContext"
-import Navbar from "./Navbar"
+import OrganizerNavbar from "./OrganizerNavbar"
 import Footer from "./Footer"
 
 
@@ -42,7 +42,7 @@ function SignUp() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#fbf5dc] text-slate-900">
-      <Navbar />
+      <OrganizerNavbar />
 
       <main className="flex-1 flex flex-col items-center justify-center px-6 py-10">
         <h1 className="text-4xl font-bold mb-8 text-[#6154A0]">Sign Up</h1>
