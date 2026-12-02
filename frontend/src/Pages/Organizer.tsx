@@ -1,6 +1,7 @@
 import Navbar from "./OrganizerNavbar"
 import Footer from "./Footer"
 import TodoPopup from "./ToDoPopup"
+import InstructionsPopup from "./InstructionsPopup"
 import { Link } from "react-router-dom"
 import {
   Card,
@@ -81,6 +82,7 @@ function Organizer() {
       </main>
 
       <TodoPopup />
+      <InstructionsPopup />
       <Footer />
     </div>
   )

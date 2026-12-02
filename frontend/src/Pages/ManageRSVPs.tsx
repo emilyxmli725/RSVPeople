@@ -5,6 +5,7 @@ import Footer from "./Footer"
 import { useCurrentUser } from "../hooks/AuthContext"
 import { useMyRsvps, updateRsvp, deleteRsvp, type MyRsvp } from "../hooks/useRsvps"
 import ConfirmDialog from "../components/ConfirmDialog"
+import InstructionsPopup from "./InstructionsPopup"
 
 const field = "w-full p-2 rounded bg-[#9BD4CB] text-slate-900 placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-white"
 const btn = "rounded px-4 py-2 font-semibold text-slate-900 hover:brightness-95"
@@ -116,6 +117,7 @@ function ManageRsvps() {
             )}
         </div>
       </main>
+      <InstructionsPopup />
       <Footer />
     </div>
   )

@@ -11,6 +11,8 @@ import { useState, type SubmitEvent } from "react"
 import { useNavigate, Navigate } from "react-router-dom"
 import { useCurrentUser } from "../hooks/AuthContext"
 import { createEvent } from "../hooks/useEvents"
+import InstructionsPopup from "./InstructionsPopup"
+
 
 function Event() {
   const navigate = useNavigate()
@@ -117,6 +119,7 @@ function Event() {
           </CardContent>
         </Card>
       </main>
+      <InstructionsPopup />
       <Footer />
     </div>
   )
