@@ -4,7 +4,6 @@ import AttendeeNavbar from "./AttendeeNavbar"
 import Footer from "./Footer"
 import { useCurrentUser } from "../hooks/AuthContext"
 import { useMyRsvpEvents } from "../hooks/useRsvps"
-import InstructionsPopup from "./InstructionsPopup"
 
 function Attendee() {
   const navigate = useNavigate()
@@ -76,7 +75,6 @@ function Attendee() {
 
         </div>
       </main>
-      <InstructionsPopup />
       <Footer />
     </div>
   )

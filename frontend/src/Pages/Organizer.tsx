@@ -1,7 +1,6 @@
 import Navbar from "./OrganizerNavbar"
 import Footer from "./Footer"
 import TodoPopup from "./ToDoPopup"
-import InstructionsPopup from "./InstructionsPopup"
 import { Link } from "react-router-dom"
 import {
   Card,
@@ -25,10 +24,10 @@ function Organizer() {
       <Navbar />
 
       <main className="flex-1 flex flex-col items-center justify-center px-6 py-10">
-        <h1 className="text-5xl font-bold mb-10 text-[#6154A0]">Organizer Home</h1>
+        <h1 className="text-5xl font-bold mb-10 text-[#f57b67]">Organizer Home</h1>
 
         <div className="grid w-full max-w-5xl gap-8 md:grid-cols-2">
-          <Card className="min-h-80 border-0 bg-[#6154A0] text-white shadow-md rounded-xl p-4">
+          <Card className="min-h-80 border-0 bg-[#f3998a] text-white shadow-md rounded-xl p-4">
             <CardHeader>
               <CardTitle className="text-2xl font-semibold">Manage Events</CardTitle>
             </CardHeader>
@@ -57,13 +56,13 @@ function Organizer() {
             <CardFooter>
               <Link
                 to="/manage"
-                className="w-full rounded bg-[#EB9486] py-3 text-center text-lg font-semibold text-slate-900 transition hover:brightness-95">
+                className="w-full rounded bg-[#F3DE8A] py-3 text-center text-lg font-semibold text-slate-900 transition hover:brightness-95">
                 View & Edit Events
               </Link>
             </CardFooter>
           </Card>
 
-          <Card className="min-h-80 border-0 bg-[#7D7ABC] text-white shadow-md rounded-xl p-4">
+          <Card className="min-h-80 border-0 bg-[#ed7865] text-white shadow-md rounded-xl p-4">
             <CardHeader>
               <CardTitle className="text-2xl font-semibold">Create Event!</CardTitle>
             </CardHeader>
@@ -73,7 +72,7 @@ function Organizer() {
             <CardFooter>
               <Link
                 to="/event"
-                className="w-full rounded bg-[#EB9486] py-3 text-center text-lg font-semibold text-slate-900 transition hover:brightness-95">
+                className="w-full rounded bg-[#F3DE8A] py-3 text-center text-lg font-semibold text-slate-900 transition hover:brightness-95">
                 Let's go!
               </Link>
             </CardFooter>
@@ -82,7 +81,6 @@ function Organizer() {
       </main>
 
       <TodoPopup />
-      <InstructionsPopup />
       <Footer />
     </div>
   )

@@ -7,7 +7,6 @@ import { useEvents, updateEvent, deleteEvent, type EventItem } from "../hooks/us
 import { fetchRsvpsForEvent, type RsvpItem } from "../hooks/useRsvps"
 import ConfirmDialog from "../components/ConfirmDialog"
 import CopyCodeButton from "../components/CopyCodeButton"
-import InstructionsPopup from "./InstructionsPopup"
 
 const field = "w-full min-w-0 max-w-full appearance-none text-base p-2 rounded bg-[#9BD4CB] text-slate-900 focus:outline-none focus:ring-2 focus:ring-white"
 const btn = "rounded px-4 py-2 font-semibold text-slate-900 hover:brightness-95"
@@ -138,7 +137,7 @@ function ManageEvents() {
     <div className="min-h-screen flex flex-col bg-[#fbf5dc] text-slate-900">
       <Navbar />
       <main className="flex-1 flex flex-col items-center px-6 py-10">
-        <h1 className="text-5xl font-bold mb-10 text-[#6154A0]">Manage Events</h1>
+        <h1 className="text-5xl font-bold mb-10 text-[#f57b67]">Manage Events</h1>
         <div className="w-full max-w-4xl">
           {loading && events.length === 0 ? <p>Loading…</p>
           : events.length === 0 ? (
@@ -152,7 +151,6 @@ function ManageEvents() {
           )}
         </div>
       </main>
-      <InstructionsPopup />
       <Footer />
     </div>
   )

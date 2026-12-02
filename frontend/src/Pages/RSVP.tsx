@@ -6,7 +6,6 @@ import { useCurrentUser } from "../hooks/AuthContext"
 import { fetchEventByCode, createRsvp } from "../hooks/useRsvps"
 import type { EventItem } from "../hooks/useEvents"
 import confetti from "canvas-confetti"
-import InstructionsPopup from "./InstructionsPopup"
 
 function RSVP() {
   const [params] = useSearchParams()
@@ -89,7 +88,6 @@ function RSVP() {
           </div>
         )}
       </main>
-      <InstructionsPopup />
       <Footer />
     </div>
   )

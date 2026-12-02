@@ -11,7 +11,6 @@ import { useState, type SubmitEvent } from "react"
 import { useNavigate, Navigate } from "react-router-dom"
 import { useCurrentUser } from "../hooks/AuthContext"
 import { createEvent } from "../hooks/useEvents"
-import InstructionsPopup from "./InstructionsPopup"
 
 
 function Event() {
@@ -44,15 +43,15 @@ function Event() {
   }
 
   const fieldStyle =
-    "rounded-sm border-0 bg-[#9BD4CB] text-slate-900 placeholder:text-slate-600 focus-visible:ring-2 focus-visible:ring-white"
+    "rounded-sm border-0 bg-[#f9e58e] text-slate-900 placeholder:text-slate-600 focus-visible:ring-2 focus-visible:ring-white"
   return (
     <div className="min-h-screen flex flex-col bg-[#fbf5dc] text-slate-900">
       <OrganizerNavbar />
 
       <main className="flex-1 flex flex-col items-center justify-center px-6 py-10">
-        <h1 className="text-4xl font-bold mb-8 text-[#6154A0]">Create Event</h1>
+        <h1 className="text-4xl font-bold mb-8 text-[#ed7865]">Create Event</h1>
 
-        <Card className="w-full max-w-xl border-0 bg-[#7D7ABC] text-white shadow-md">
+        <Card className="w-full max-w-xl border-0 bg-[#f3998a] text-white shadow-md">
           <CardHeader>
             <CardTitle className="text-3xl font-semibold">Event Details</CardTitle>
           </CardHeader>
@@ -108,7 +107,7 @@ function Event() {
 
               <Button
                 type="submit"
-                className="w-full bg-[#EB9486] font-semibold text-slate-900 hover:bg-[#EB9486]/90"
+                className="w-full bg-[#ed7865] font-semibold text-white hover:bg-[#EB9486]/90"
               >
                 Create Event
               </Button>
@@ -119,7 +118,6 @@ function Event() {
           </CardContent>
         </Card>
       </main>
-      <InstructionsPopup />
       <Footer />
     </div>
   )

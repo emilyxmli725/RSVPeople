@@ -46,13 +46,13 @@ function OrganizerNavbar() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="font-heading bg-[#EB9486] text-slate-900 px-4 py-2 m-1 rounded-lg hover:brightness-95 transition cursor-pointer">
+                className="font-heading bg-[#F3DE8A] text-slate-900 px-4 py-2 m-1 rounded-lg hover:brightness-95 transition cursor-pointer">
                 Log out
               </button>
             ) : (
               <Link
                 to="/login"
-                className="font-heading bg-[#EB9486] text-slate-900 px-4 py-2 m-1 rounded-lg hover:brightness-95 transition inline-block">
+                className="font-heading bg-[#F3DE8A] text-slate-900 px-4 py-2 m-1 rounded-lg hover:brightness-95 transition inline-block">
                 Log in
               </Link>
             )}

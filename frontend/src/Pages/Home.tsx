@@ -3,7 +3,6 @@ import { ConfettiBackground } from "./ConfettiBg"
 import logo from "../Images/logo_trimmed.png"
 import { useEffect } from "react"
 import { useCurrentUser } from "../hooks/AuthContext"
-import InstructionsPopup from "./InstructionsPopup"
 
 
 function Home() {
@@ -29,7 +28,6 @@ function Home() {
         </Link>
 
       </div>
-      <InstructionsPopup />
     </div>
   )
 }
