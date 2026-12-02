@@ -42,7 +42,7 @@ public class RSVPController : ControllerBase
 
     // GET /api/rsvp/my-events/{attendeeID}
     [HttpGet("my-events/{attendeeId}")]
-    public async Task<ActionResult<List<EventResponse>>> GetEventsByAttendeeId(int attendeeId)
+    public async Task<ActionResult<List<RsvpResponse>>> GetEventsByAttendeeId(int attendeeId)
     {
         var attendee = await _db.Users.FindAsync(attendeeId);
 
@@ -51,32 +51,22 @@ public class RSVPController : ControllerBase
             return NotFound(new { message = "User not found."});
         }
 
-        var eventIds = await _db.Rsvps
+        var eventList = await _db.Rsvps
             .Where(r => r.AttendeeId == attendeeId)
-            .Select(r => r.EventId)
+            .OrderBy(r => r.Event.EventDate)
+            .Select(r => new RsvpResponse(
+                r.RsvpId,
+                r.EventId,
+                r.AttendeeId,
+                r.AttendeeName,
+                r.ContactInfo,
+                r.DietaryRestrictions,
+                r.RegisteredAt
+            ))
             .Distinct()
             .ToListAsync();
 
-        if (!eventIds.Any())
-        {
-            return NotFound(new { message = "Events not found."});
-        }
-
-        var attendeeEvents = await _db.Events
-            .Where(e => eventIds.Contains(e.EventId))
-            .Select(e => new EventResponse(
-                e.EventId,
-                e.OrganizerId,
-                e.EventCode,
-                e.EventName,
-                e.EventDesc,
-                e.EventLocation,
-                e.EventDate,
-                e.EventCreateTime
-            ))
-            .ToListAsync();
-
-        return Ok(attendeeEvents);
+        return Ok(eventList);
     }
 
     // GET /api/rsvp/event/{eventId}
@@ -124,14 +114,23 @@ public class RSVPController : ControllerBase
 
         if (string.IsNullOrEmpty(name))
         {
-            return NotFound(new { messagge = "Attendee Name not found." });
+            return NotFound(new { message = "Attendee Name not found." });
         }
 
         var contact = request.ContactInfo.Trim();
 
         if (string.IsNullOrEmpty(contact))
         {
-            return NotFound(new { messagge = "Contact Info not found." });
+            return NotFound(new { message = "Contact Info not found." });
+        }
+
+        if (request.AttendeeId is int aid)
+{
+            if (!await _db.Users.AnyAsync(u => u.Id == aid))
+                return BadRequest(new { message = "Attendee account not found." });
+
+            if (await _db.Rsvps.AnyAsync(r => r.EventId == request.EventId && r.AttendeeId == aid))
+                return Conflict(new { message = "You've already RSVP'd to this event." });
         }
 
         var newRsvp = new RSVP{
@@ -139,7 +138,7 @@ public class RSVPController : ControllerBase
             AttendeeId = request.AttendeeId,
             AttendeeName = name,
             ContactInfo = contact,
-            DietaryRestrictions = request.DietaryRestrictions,
+            DietaryRestrictions = string.IsNullOrWhiteSpace(request.DietaryRestrictions) ? null : request.DietaryRestrictions.Trim(),
             RegisteredAt = DateTime.UtcNow
         };
 

@@ -1,11 +1,17 @@
 import { useState, type SubmitEvent } from "react"
-import { useNavigate } from "react-router-dom"
+import { useNavigate, Link, Navigate } from "react-router-dom"
 import Navbar from "./Navbar"
 import Footer from "./Footer"
+import { useCurrentUser } from "../hooks/AuthContext"
+import { useMyRsvpEvents } from "../hooks/useRsvps"
 
 function Attendee() {
   const navigate = useNavigate()
   const [code, setCode] = useState("")
+  const { user } = useCurrentUser()
+  const { events, loading } = useMyRsvpEvents(user?.id)
+
+  if (!user) return <Navigate to="/login" replace />
 
   function handleRsvp(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -14,39 +20,54 @@ function Attendee() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#fbf5dc] text-slate-900">
-
       <Navbar />
 
       <main className="flex-1 flex flex-col items-center justify-center px-6 py-10">
-        <h1 className="text-4xl font-bold mb-8 text-[#6154A0]">My Events</h1>
+        <h1 className="text-5xl font-bold mb-10 text-[#6154A0]">My Events</h1>
 
-        <div className="flex flex-col md:flex-row gap-6">
+        <div className="grid w-full max-w-5xl gap-8 md:grid-cols-2">
 
-          <div className="p-6 bg-[#6154A0] text-white rounded-lg shadow-md min-w-64">
-            <h2 className="text-xl font-semibold mb-3">Registered Events</h2>
-            <ul className="list-disc list-inside space-y-1">
-              <li>Event 1</li>
-              <li>Event 2</li>
-              <li>Event 3</li>
-            </ul>
+          <div className="flex min-h-80 flex-col rounded-xl bg-[#6154A0] p-10 text-white shadow-md">
+            <h2 className="mb-4 text-2xl font-semibold">Registered Events</h2>
+            <div className="flex-1">
+              {loading && events.length === 0 ? (
+                <p>Loading…</p>
+              ) : events.length === 0 ? (
+                <p>No events yet. RSVP with a code!</p>
+              ) : (
+                <ul className="max-h-64 space-y-3 overflow-y-auto">
+                  {events.map((ev) => (
+                    <li key={ev.eventId} className="rounded bg-white/10 p-3">
+                      <div className="font-semibold">{ev.eventName}</div>
+                      <div className="text-sm">
+                        {new Date(ev.eventDate).toLocaleString()} · {ev.eventLocation}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            <Link
+              to="/managersvps"
+              className="mt-4 w-full rounded bg-[#EB9486] py-3 text-center text-lg font-semibold text-slate-900 transition hover:brightness-95">
+              View & Edit RSVPs
+            </Link>
           </div>
 
-          <div className="p-6 bg-[#7D7ABC] text-white rounded-lg shadow-md min-w-64">
-            <h2 className="text-xl font-semibold mb-3">RSVP Now!</h2>
-
-            <form onSubmit={handleRsvp} className="flex flex-col gap-4">
+          <div className="flex min-h-80 flex-col rounded-xl bg-[#7D7ABC] p-10 text-white shadow-md">
+            <h2 className="mb-4 text-2xl font-semibold">RSVP Now!</h2>
+            <form onSubmit={handleRsvp} className="flex flex-1 flex-col gap-4">
               <input
                 type="text"
                 placeholder="Event Code"
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
                 required
-                className="p-2 rounded bg-[#9BD4CB] text-slate-900 placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-white"
+                className="rounded bg-[#9BD4CB] p-3 text-lg text-slate-900 placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-white"
               />
               <button
                 type="submit"
-                className="bg-[#EB9486] text-slate-900 font-semibold hover:brightness-95 p-2 rounded transition"
-              >
+                className="mt-auto w-full rounded bg-[#EB9486] py-3 text-lg font-semibold text-slate-900 transition hover:brightness-95">
                 RSVP
               </button>
             </form>
@@ -55,10 +76,7 @@ function Attendee() {
         </div>
       </main>
       <Footer />
-
-
     </div>
   )
 }
-
 export default Attendee

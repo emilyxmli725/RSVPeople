@@ -1,53 +1,61 @@
-import { Link } from "react-router-dom"
-
-//import { NavLink } from "react-router-dom"
-/*const links = [
-  { to: "/", label: "Log in" },
-  { to: "/attendee", label: "Attendee" },
-  { to: "/organizer", label: "Organizer" },
-]
-  
-{links.map(({ to, label }) => (
-            <li key={to}>
-              <NavLink
-                to={to}
-                end={to === "/"}
-                className={({ isActive }) =>
-                  isActive
-                    ? "text-[#9BD4CB]"
-                    : "hover:text-[#9BD4CB] transition-colors"
-                }
-              >
-                {label}
-              </NavLink>
-            </li>
-          ))}
-*/
+import { Link, useNavigate } from "react-router-dom"
+import { useCurrentUser } from "../hooks/AuthContext"
 
 function Navbar() {
+  const { user, setUser } = useCurrentUser()
+  const navigate = useNavigate()
+
+  const homePath = !user ? "/" : user.role === "organizer" ? "/organizer" : "/attendee"
+  const managePath = !user ? "/" : user.role === "organizer" ? "/manage" : "/managersvps"
+
+  const handleLogout = () => {
+    setUser(null)
+    navigate("/login")
+  }
+
   return (
     <nav className="bg-[#6154A0] text-white shadow-md">
       <div className="max-w-screen-2xl mx-auto px-6 py-4 flex items-center justify-between">
-        <Link to="/" className="font-heading text-xl font-bold tracking-tight">
-          RSVPeople
+        <Link to={homePath} className="font-heading text-xl font-bold tracking-tight">
+          RSVPlease
         </Link>
 
         <ul className="flex items-center gap-6 text-sm font-medium">
-          
+          {user && (
+            <li>
+              <Link
+                to={homePath}
+                className="font-heading px-4 py-2 rounded-lg hover:bg-white/10 transition">
+                My Home
+              </Link>
+            </li>
+          )}
+
+          {user && (
+            <li>
+              <Link
+                to={managePath}
+                className="font-heading px-4 py-2 rounded-lg hover:bg-white/10 transition">
+                My Events
+              </Link>
+            </li>
+          )}
+
           <li>
-            <Link
-              to="/SignUp"
-              className="font-heading bg-[#EB9486] text-slate-900 px-4 py-2 m-1 rounded-lg hover:brightness-95 transition"
-            >
-              Sign Up
-            </Link>
-            
-            <Link
-              to="/LogIn"
-              className="font-heading bg-[#EB9486] text-slate-900 px-4 py-2 m-1 rounded-lg hover:brightness-95 transition"
-            >
-              Log In
-            </Link>
+            {user ? (
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="font-heading bg-[#EB9486] text-slate-900 px-4 py-2 m-1 rounded-lg hover:brightness-95 transition cursor-pointer">
+                Log out
+              </button>
+            ) : (
+              <Link
+                to="/login"
+                className="font-heading bg-[#EB9486] text-slate-900 px-4 py-2 m-1 rounded-lg hover:brightness-95 transition inline-block">
+                Log in
+              </Link>
+            )}
           </li>
         </ul>
       </div>

@@ -6,12 +6,10 @@ namespace RSVPeople.Api.Dtos;
 
 public record CreateEventRequest(
     [Required] int OrganizerId,
-    [Required, MaxLength(10)] string EventCode,
     [Required, MaxLength(150)] string EventName,
-    string EventDesc,
+    string? EventDesc,
     [Required, MaxLength(200)] string EventLocation,
-    [Required] DateTime EventDate,
-    DateTime EventCreateTime
+    [Required] DateTime EventDate
 );
 
 public record UpdateEventRequest(

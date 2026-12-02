@@ -1,0 +1,159 @@
+import { useState, type ChangeEvent, type SubmitEvent } from "react"
+import { Navigate, Link } from "react-router-dom"
+import Navbar from "./Navbar"
+import Footer from "./Footer"
+import { useCurrentUser } from "../hooks/AuthContext"
+import { useEvents, updateEvent, deleteEvent, type EventItem } from "../hooks/useEvents"
+import { fetchRsvpsForEvent, type RsvpItem } from "../hooks/useRsvps"
+import ConfirmDialog from "../components/ConfirmDialog"
+import CopyCodeButton from "../components/CopyCodeButton"
+
+const field = "w-full min-w-0 max-w-full appearance-none text-base p-2 rounded bg-[#9BD4CB] text-slate-900 focus:outline-none focus:ring-2 focus:ring-white"
+const btn = "rounded px-4 py-2 font-semibold text-slate-900 hover:brightness-95"
+
+function EventRow({ ev, onChanged }: { ev: EventItem; onChanged: () => void }) {
+  const [editing, setEditing] = useState(false)
+  const [confirmingDelete, setConfirmingDelete] = useState(false)
+  const [rsvps, setRsvps] = useState<RsvpItem[] | null>(null)
+  const [showRsvps, setShowRsvps] = useState(false)
+  const [error, setError] = useState("")
+  const [form, setForm] = useState({
+    eventName: ev.eventName,
+    eventDesc: ev.eventDesc ?? "",
+    eventLocation: ev.eventLocation,
+    eventDate: ev.eventDate.slice(0, 16),
+  })
+
+  const bind = (k: keyof typeof form) => ({
+    className: field,
+    value: form[k],
+    onChange: (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+      setForm({ ...form, [k]: e.target.value }),
+  })
+
+  const run = async (action: () => Promise<void>) => {
+    try {
+      setError("")
+      await action()
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Something went wrong")
+    }
+  }
+
+  const toggleRsvps = () =>
+    run(async () => {
+      setShowRsvps(!showRsvps)
+      if (!showRsvps && rsvps === null) setRsvps(await fetchRsvpsForEvent(ev.eventId))
+    })
+
+  const save = (e: SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    run(async () => {
+      await updateEvent(ev.eventId, { ...form, eventDate: new Date(form.eventDate).toISOString() })
+      setEditing(false)
+      onChanged()
+    })
+  }
+
+  const remove = () => {
+    setConfirmingDelete(false)
+    run(async () => {
+      await deleteEvent(ev.eventId)
+      onChanged()
+    })
+  }
+
+  return (
+    <li className="rounded-xl bg-[#6154A0] p-6 text-white shadow-md">
+      {editing ? (
+        <form onSubmit={save} className="flex flex-col gap-3">
+          <input {...bind("eventName")} required />
+          <textarea {...bind("eventDesc")} rows={3} />
+          <input {...bind("eventLocation")} required />
+          <input {...bind("eventDate")} type="datetime-local" required />
+          <div className="flex gap-3">
+            <button type="submit" className={`${btn} bg-[#EB9486]`}>Save</button>
+            <button type="button" onClick={() => setEditing(false)} className="rounded bg-white/20 px-4 py-2">
+              Cancel
+            </button>
+          </div>
+        </form>
+      ) : (
+        <>
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 className="text-2xl font-semibold">{ev.eventName}</h2>
+              <p className="text-sm">{new Date(ev.eventDate).toLocaleString()} · {ev.eventLocation}</p>
+              <p className="text-sm flex items-center">
+                Code: <span className="font-mono text-lg tracking-widest ml-1">{ev.eventCode}</span>
+                <CopyCodeButton code={ev.eventCode} />
+              </p>
+              {ev.eventDesc && <p className="mt-2 whitespace-pre-wrap">{ev.eventDesc}</p>}
+            </div>
+            <div className="flex gap-2">
+              <button onClick={() => setEditing(true)} className={`${btn} bg-[#9BD4CB]`}>Edit</button>
+              <button onClick={() => setConfirmingDelete(true)} className={`${btn} bg-[#EB9486]`}>Delete</button>
+            </div>
+          </div>
+
+          <button onClick={toggleRsvps} className="mt-4 text-sm font-semibold underline">
+            {showRsvps ? "Hide" : "View"} RSVPs{rsvps && ` (${rsvps.length})`}
+          </button>
+
+          {showRsvps && (
+            <ul className="mt-3 space-y-1 rounded bg-white/10 p-3 text-sm">
+              {rsvps === null ? <li>Loading…</li>
+                : rsvps.length === 0 ? <li>No RSVPs yet.</li>
+                : rsvps.map((r) => (
+                    <li key={r.rsvpId}>
+                      <span className="font-semibold">{r.attendeeName}</span> · {r.contactInfo}
+                      {r.dietaryRestrictions && ` · ${r.dietaryRestrictions}`}
+                    </li>
+                  ))}
+            </ul>
+          )}
+        </>
+      )}
+      {error && <p className="mt-3 text-sm">{error}</p>}
+      <ConfirmDialog
+        open={confirmingDelete}
+        title="Delete Event"
+        message={`Delete "${ev.eventName}" and all of its RSVPs?`}
+        confirmLabel="Delete"
+        onConfirm={remove}
+        onCancel={() => setConfirmingDelete(false)}
+      />
+    </li>
+  )
+}
+
+function ManageEvents() {
+  const { user } = useCurrentUser()
+  const { events, loading, fetchEvents } = useEvents(user?.id)
+
+  if (!user) return <Navigate to="/login" replace />
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#fbf5dc] text-slate-900">
+      <Navbar />
+      <main className="flex-1 flex flex-col items-center px-6 py-10">
+        <h1 className="text-5xl font-bold mb-10 text-[#6154A0]">Manage Events</h1>
+        <div className="w-full max-w-4xl">
+          {loading && events.length === 0 ? <p>Loading…</p>
+          : events.length === 0 ? (
+            <p className="text-lg">
+              No events yet. <Link to="/event" className="font-semibold underline">Create your first one!</Link>
+            </p>
+          ) : (
+            <ul className="flex flex-col gap-6">
+              {events.map((ev) => <EventRow key={ev.eventId} ev={ev} onChanged={fetchEvents} />)}
+            </ul>
+          )}
+        </div>
+      </main>
+      <Footer />
+    </div>
+  )
+}
+
+export default ManageEvents
