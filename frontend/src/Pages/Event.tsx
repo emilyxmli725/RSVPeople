@@ -22,6 +22,7 @@ function Event() {
   const [eventDate, setEventDate] = useState("")
   const [eventTime, setEventTime] = useState("18:00")
   const [status, setStatus] = useState("")
+  const [isPublic, setIsPublic] = useState(false)
 
   if (!user) return <Navigate to="/login" replace /> 
 
@@ -104,6 +105,20 @@ function Event() {
                   />
                 </div>
               </div>
+              
+            <label
+              htmlFor="event-visibility"
+              className="flex cursor-pointer items-center gap-3 rounded p-1 text-lg text-slate-700"
+            >
+              <input
+                id="event-visibility"
+                type="checkbox"
+                checked={isPublic}
+                onChange={(e) => setIsPublic(e.target.checked)}
+                className="h-5 w-5 shrink-0 cursor-pointer accent-[#6154A0]"
+              />
+              Make my event publicly visible
+            </label>
 
               <Button
                 type="submit"

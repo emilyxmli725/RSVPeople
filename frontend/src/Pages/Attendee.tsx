@@ -57,6 +57,11 @@ function Attendee() {
           <div className="flex min-h-80 flex-col rounded-xl bg-[#7D7ABC] p-10 text-white shadow-md">
             <h2 className="mb-4 text-2xl font-semibold">Events in your community</h2>
 
+
+
+
+
+
             <h2 className="mb-4 text-2xl font-semibold">RSVP Now!</h2>
             <form onSubmit={handleRsvp} className="flex flex-1 flex-col gap-4">
               <div className="flex gap-3">
