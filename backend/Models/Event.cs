@@ -23,11 +23,16 @@ public class Event
     public string EventLocation { get; set; } = string.Empty;
 
     [Required]
+    public bool IsPublic { get; set; } = true;
+    
+    [Required]
     public DateTime EventDate { get; set; }
 
     public DateTime EventCreateTime { get; set; } = DateTime.UtcNow;
 
     public User Organizer { get; set; } = null!;
     public ICollection<RSVP> Rsvps { get; set; } = new List<RSVP>();
+
+    public ICollection<TodoItem> TodoItems { get; set; } = new List<TodoItem>();
 
 }
