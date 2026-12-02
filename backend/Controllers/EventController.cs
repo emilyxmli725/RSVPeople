@@ -251,4 +251,7 @@ public class EventController : ControllerBase
 
         return NoContent();
     }
+    //Get all public events 
+    // GET /api/event/public
+    [HttpGet("public")]
 }

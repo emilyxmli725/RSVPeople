@@ -11,6 +11,8 @@ public class AppDbContext : DbContext
     public DbSet<User> Users => Set<User>();
     public DbSet<Event> Events => Set<Event>();
     public DbSet<RSVP> Rsvps => Set<RSVP>();
+    public DbSet<TodoItem> TodoItems => Set<TodoItem>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -36,6 +38,11 @@ public class AppDbContext : DbContext
             .WithMany(u => u.Rsvps)
             .HasForeignKey(r => r.AttendeeId)
             .OnDelete(DeleteBehavior.SetNull);
+        modelBuilder.Entity<TodoItem>()
+            .HasOne(t => t.Event)
+            .WithMany(e => e.TodoItems)
+            .HasForeignKey(t => t.EventId)
+            .OnDelete(DeleteBehavior.Cascade);
     }
         
 }

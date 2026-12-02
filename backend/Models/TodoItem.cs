@@ -1,0 +1,23 @@
+using System.ComponentModel.DataAnnotations;
+
+namespace RSVPeople.Api.Models;
+
+public class TodoItem
+{
+    [Key]
+    public int TodoId { get; set; }
+
+    [Required]
+    public int EventId { get; set; }
+
+    [Required, MaxLength(255)]
+    public string TaskDescription { get; set; } = string.Empty;
+
+    public bool IsCompleted { get; set; } = false;
+
+    public DateTime? DueDate { get; set; }
+
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+    public Event Event { get; set; } = null!;
+}
