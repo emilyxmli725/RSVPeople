@@ -25,7 +25,7 @@ function Attendee() {
       <main className="flex-1 flex flex-col items-center justify-center px-6 py-10">
         <h1 className="text-5xl font-bold mb-10 text-[#6154A0]">Attendee Home</h1>
 
-        <div className="grid w-full max-w-5xl gap-8 md:grid-cols-2">
+        <div className="grid w-full max-w-5xl gap-8 md:grid-cols-[4fr_6fr]">
 
           <div className="flex min-h-80 flex-col rounded-xl bg-[#6154A0] p-10 text-white shadow-md">
             <h2 className="mb-4 text-2xl font-semibold">Registered Events</h2>
@@ -55,21 +55,25 @@ function Attendee() {
           </div>
 
           <div className="flex min-h-80 flex-col rounded-xl bg-[#7D7ABC] p-10 text-white shadow-md">
+            <h2 className="mb-4 text-2xl font-semibold">Events in your community</h2>
+
             <h2 className="mb-4 text-2xl font-semibold">RSVP Now!</h2>
             <form onSubmit={handleRsvp} className="flex flex-1 flex-col gap-4">
-              <input
-                type="text"
-                placeholder="Event Code"
-                value={code}
-                onChange={(e) => setCode(e.target.value)}
-                required
-                className="rounded bg-[#9BD4CB] p-3 text-lg text-slate-900 placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-white"
-              />
-              <button
-                type="submit"
-                className="mt-auto w-full rounded bg-[#EB9486] py-3 text-lg font-semibold text-slate-900 transition hover:brightness-95">
-                RSVP
-              </button>
+              <div className="flex gap-3">
+                <input
+                  type="text"
+                  placeholder="Event Code"
+                  value={code}
+                  onChange={(e) => setCode(e.target.value)}
+                  required
+                  className="min-w-0 flex-1 rounded bg-[#9BD4CB] p-3 text-lg text-slate-900 placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-white"
+                />
+                <button
+                  type="submit"
+                  className="rounded bg-[#EB9486] px-6 py-3 text-lg font-semibold text-slate-900 transition hover:brightness-95">
+                  RSVP
+                </button>
+              </div>
             </form>
           </div>
 
