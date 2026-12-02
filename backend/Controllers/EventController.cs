@@ -28,6 +28,7 @@ public class EventController : ControllerBase
             .Select(e => new EventResponse(
                 e.EventId,
                 e.OrganizerId,
+                e.IsPublic,
                 e.EventCode,
                 e.EventName,
                 e.EventDesc,
@@ -61,6 +62,7 @@ public class EventController : ControllerBase
             .Select(e => new EventResponse(
                 e.EventId,
                 e.OrganizerId,
+                e.IsPublic,
                 e.EventCode,
                 e.EventName,
                 e.EventDesc,
@@ -87,6 +89,7 @@ public class EventController : ControllerBase
         var newEvent = new EventResponse(
             curEvent.EventId,
             curEvent.OrganizerId,
+            curEvent.IsPublic,
             curEvent.EventCode,
             curEvent.EventName,
             curEvent.EventDesc,
@@ -108,6 +111,7 @@ public class EventController : ControllerBase
             .Select(e => new EventResponse(
                 e.EventId,
                 e.OrganizerId,
+                e.IsPublic,
             e.EventCode,
             e.EventName,
             e.EventDesc,
@@ -177,6 +181,7 @@ public class EventController : ControllerBase
         var returnEvent = new EventResponse(
             newEvent.EventId,
             newEvent.OrganizerId,
+            newEvent.IsPublic,
             newEvent.EventCode,
             newEvent.EventName,
             newEvent.EventDesc,
@@ -224,6 +229,7 @@ public class EventController : ControllerBase
         var returnEvent = new EventResponse(
             curEvent.EventId,
             curEvent.OrganizerId,
+            curEvent.IsPublic,
             curEvent.EventCode,
             curEvent.EventName,
             curEvent.EventDesc,
@@ -253,5 +259,4 @@ public class EventController : ControllerBase
     }
     //Get all public events 
     // GET /api/event/public
-    [HttpGet("public")]
 }
