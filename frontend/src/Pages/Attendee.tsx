@@ -4,12 +4,15 @@ import AttendeeNavbar from "./AttendeeNavbar"
 import Footer from "./Footer"
 import { useCurrentUser } from "../hooks/AuthContext"
 import { useMyRsvpEvents } from "../hooks/useRsvps"
+import { usePublicEvents } from "../hooks/useEvents"
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 
 function Attendee() {
   const navigate = useNavigate()
   const [code, setCode] = useState("")
   const { user } = useCurrentUser()
   const { events, loading } = useMyRsvpEvents(user?.id)
+  const { events: publicEvents, loading: loadingPublic } = usePublicEvents()
 
   if (!user) return <Navigate to="/login" replace />
 
@@ -25,7 +28,7 @@ function Attendee() {
       <main className="flex-1 flex flex-col items-center justify-center px-6 py-10">
         <h1 className="text-5xl font-bold mb-10 text-[#6154A0]">Attendee Home</h1>
 
-        <div className="grid w-full max-w-5xl gap-8 md:grid-cols-[4fr_6fr]">
+        <div className="grid w-full max-w-5xl gap-8 md:grid-cols-[4fr_5fr]">
 
           <div className="flex min-h-80 flex-col rounded-xl bg-[#6154A0] p-10 text-white shadow-md">
             <h2 className="mb-4 text-2xl font-semibold">Registered Events</h2>
@@ -58,9 +61,39 @@ function Attendee() {
             <h2 className="mb-4 text-2xl font-semibold">Events in your community</h2>
 
 
-
-
-
+          <div className="mb-6 h-64 overflow-y-auto">
+            {loadingPublic ? (
+              <p>Loading…</p>
+            ) : publicEvents.length === 0 ? (
+              <p>No public events right now.</p>
+            ) : (
+              <div className="grid content-start gap-4 sm:grid-cols-2">
+                {publicEvents.map((ev) => (
+                  <Card
+                    key={ev.eventId}
+                    className="h-44 gap-2 border-0 bg-[#F3DE8A] py-4 text-slate-900 shadow-md"
+                  >
+                    <CardHeader>
+                      <CardTitle className="line-clamp-2 text-lg font-semibold">
+                        {ev.eventName}
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="flex-1 text-sm">
+                      <p>{new Date(ev.eventDate).toLocaleString()}</p>
+                      <p className="truncate">{ev.eventLocation}</p>
+                    </CardContent>
+                    <CardFooter>
+                      <Link
+                        to={`/rsvp?code=${encodeURIComponent(ev.eventCode)}`}
+                        className="w-full rounded bg-[#EB9486] py-2 text-center font-semibold text-slate-900 transition hover:brightness-95">
+                        View Event
+                      </Link>
+                    </CardFooter>
+                  </Card>
+                ))}
+              </div>
+            )}
+</div>
 
             <h2 className="mb-4 text-2xl font-semibold">RSVP Now!</h2>
             <form onSubmit={handleRsvp} className="flex flex-1 flex-col gap-4">

@@ -22,9 +22,11 @@ function EventRow({ ev, onChanged }: { ev: EventItem; onChanged: () => void }) {
     eventDesc: ev.eventDesc ?? "",
     eventLocation: ev.eventLocation,
     eventDate: ev.eventDate.slice(0, 16),
+    isPublic: ev.isPublic,
   })
 
-  const bind = (k: keyof typeof form) => ({
+  // only the text fields go through bind; isPublic is a boolean and uses its own checkbox
+  const bind = (k: "eventName" | "eventDesc" | "eventLocation" | "eventDate") => ({
     className: field,
     value: form[k],
     onChange: (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
@@ -71,6 +73,17 @@ function EventRow({ ev, onChanged }: { ev: EventItem; onChanged: () => void }) {
           <textarea {...bind("eventDesc")} rows={3} />
           <input {...bind("eventLocation")} required />
           <input {...bind("eventDate")} type="datetime-local" required />
+
+          <label className="flex items-center gap-2 text-sm">
+            <input
+              type="checkbox"
+              checked={form.isPublic}
+              onChange={(e) => setForm({ ...form, isPublic: e.target.checked })}
+              className="h-4 w-4 accent-[#6154A0]"
+            />
+            Publicly visible
+          </label>
+
           <div className="flex gap-3">
             <button type="submit" className={`${btn} bg-[#EB9486]`}>Save</button>
             <button type="button" onClick={() => setEditing(false)} className="rounded bg-white/20 px-4 py-2">

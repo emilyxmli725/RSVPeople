@@ -10,6 +10,7 @@ export interface EventItem {
   eventLocation: string
   eventDate: string
   eventCreateTime: string
+  isPublic: boolean
 }
 
 export interface CreateEventInput {
@@ -18,6 +19,7 @@ export interface CreateEventInput {
   eventDesc: string
   eventLocation: string
   eventDate: string
+  isPublic: boolean
 }
 
 export function getErrorMessage(err: unknown, fallback: string): string {
@@ -66,6 +68,7 @@ export interface UpdateEventInput {
   eventDesc?: string
   eventLocation?: string
   eventDate?: string
+  isPublic?: boolean
 }
 
 export async function updateEvent(eventId: number, input: UpdateEventInput): Promise<EventItem> {
@@ -83,4 +86,19 @@ export async function deleteEvent(eventId: number): Promise<void> {
   } catch (err) {
     throw new Error(getErrorMessage(err, "Could not delete event"))
   }
+}
+
+export function usePublicEvents() {
+  const [events, setEvents] = useState<EventItem[]>([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    axios
+      .get<EventItem[]>("/api/event/public")
+      .then(({ data }) => setEvents(Array.isArray(data) ? data : []))
+      .catch(() => setEvents([]))
+      .finally(() => setLoading(false))
+  }, [])
+
+  return { events, loading }
 }

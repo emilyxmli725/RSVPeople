@@ -35,6 +35,7 @@ function Event() {
         eventDesc: description,
         eventLocation: location,
         eventDate: new Date(`${eventDate}T${eventTime || "00:00"}`).toISOString(),
+        isPublic,
       })
       confetti({ particleCount: 120, spread: 80, origin: { y: 0.7 } })
       navigate("/confirmationeventcreated", { state: { code: created.eventCode, name: created.eventName } })
