@@ -1,14 +1,16 @@
-import { Separator } from "@/components/ui/separator"
+import { useCurrentUser } from "../hooks/AuthContext"
 
 function Footer() {
+  const { user } = useCurrentUser()
   return (
-    <footer className="bg-[#6154A0] text-white">
+    <footer className="bg-[#6154A0] text-white text-center py-4 px-6">
 
-      <Separator className="bg-white/20" />
+      {user?.role === "organizer" ? (
+        <p className="text-sm font-semibold">Organizer Account</p>
+      ) : (
+        <p className="text-sm font-semibold">Attendee Account</p>
+      )}
 
-      <p className="px-6 py-4 text-center text-sm text-white/70">
-        Emily Li | Ian Ma | Evelyn Yu | Aurelia Le Hegaret
-      </p>
     </footer>
   )
 }

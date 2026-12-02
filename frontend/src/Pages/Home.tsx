@@ -3,6 +3,8 @@ import { ConfettiBackground } from "./ConfettiBg"
 import logo from "../Images/logo_trimmed.png"
 import { useEffect } from "react"
 import { useCurrentUser } from "../hooks/AuthContext"
+import InstructionsPopup from "./InstructionsPopup"
+
 
 function Home() {
   //clear any existing user from before
@@ -27,7 +29,7 @@ function Home() {
         </Link>
 
       </div>
-
+      <InstructionsPopup />
     </div>
   )
 }
