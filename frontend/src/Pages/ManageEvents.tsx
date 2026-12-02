@@ -64,7 +64,7 @@ function EventRow({ ev, onChanged }: { ev: EventItem; onChanged: () => void }) {
   }
 
   return (
-    <li className="rounded-xl bg-[#6154A0] p-6 text-white shadow-md">
+    <li className="rounded-xl bg-[#fc7f6a] p-6 text-white shadow-md">
       {editing ? (
         <form onSubmit={save} className="flex flex-col gap-3">
           <input {...bind("eventName")} required />
@@ -80,7 +80,7 @@ function EventRow({ ev, onChanged }: { ev: EventItem; onChanged: () => void }) {
         </form>
       ) : (
         <>
-          <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="flex flex-wrap items-start justify-between gap-3 ">
             <div>
               <h2 className="text-2xl font-semibold">{ev.eventName}</h2>
               <p className="text-sm">{new Date(ev.eventDate).toLocaleString()} · {ev.eventLocation}</p>
@@ -92,7 +92,7 @@ function EventRow({ ev, onChanged }: { ev: EventItem; onChanged: () => void }) {
             </div>
             <div className="flex gap-2">
               <button onClick={() => setEditing(true)} className={`${btn} bg-[#9BD4CB]`}>Edit</button>
-              <button onClick={() => setConfirmingDelete(true)} className={`${btn} bg-[#EB9486]`}>Delete</button>
+              <button onClick={() => setConfirmingDelete(true)} className={`${btn} bg-[#f9e58e]`}>Delete</button>
             </div>
           </div>
 
