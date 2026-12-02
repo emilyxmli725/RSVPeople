@@ -17,7 +17,6 @@ public record UpdateEventRequest(
     [MaxLength(150)] string? EventName,
     string? EventDesc,
     [Required] bool IsPublic,
-    
     [MaxLength(200)] string? EventLocation,
     DateTime? EventDate
 );
