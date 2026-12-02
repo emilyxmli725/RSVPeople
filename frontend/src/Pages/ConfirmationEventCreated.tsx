@@ -9,7 +9,9 @@ function ConfirmationEventCreated() {
       {state && (
         <>
           <p className="text-xl">{state.name}</p>
-          <p>Share this code with your attendees:</p>
+          <p>Share this code with your community! Using an Attendee account they can RSVP to your event.</p>
+          <p className="text-l">Tip: You can change your event information or cancel it entirely under 'Manage Events'</p>
+
           <div className="flex items-center gap-2">
             <p className="font-mono text-5xl tracking-widest">{state.code}</p>
             <CopyCodeButton code={state.code} />
