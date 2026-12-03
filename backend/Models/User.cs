@@ -2,7 +2,8 @@ using System;
 using System.ComponentModel.DataAnnotations;
 
 namespace RSVPeople.Api.Models;
-
+// Emily Li 261230570
+// created the User model to define the structure of the User entity, including its properties and relationships
 public class User
 {
     [Key]

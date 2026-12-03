@@ -3,6 +3,9 @@ using RSVPeople.Api.Models;
 using System;
 using System.Reflection.Emit;
 
+// Emily Li 261230570
+// created the AppDbContext class to define the database context and configure entity relationships and constraints 
+// Database will automatically migrate and create tables based on the defined models when the application starts if it does not already exist
 namespace RSVPeople.Api.Data;
 public class AppDbContext : DbContext
 {
