@@ -39,7 +39,7 @@ function Organizer() {
               ) : (
                 <ul className="max-h-64 space-y-3 overflow-y-auto">
                   {events.map((ev) => (
-                    <li key={ev.eventId} className="rounded bg-white/10 p-3">
+                    <li key={ev.eventId} className="rounded bg-[#f77c69] p-3">
                       <div className="font-semibold">{ev.eventName}</div>
                       <div className="text-sm">
                         {new Date(ev.eventDate).toLocaleString()} · {ev.eventLocation}
