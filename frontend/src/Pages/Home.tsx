@@ -1,3 +1,9 @@
+{/*
+  Authors: Aurelia and Evelyn
+  Both: Helped with general UI design
+  Aurelia: 
+*/}
+
 import { Link } from "react-router-dom"
 import { ConfettiBackground } from "./ConfettiBg"
 import logo from "../Images/logo_trimmed.png"

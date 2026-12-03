@@ -1,3 +1,9 @@
+{/*
+  Authors: Aurelia and Evelyn
+  Aurelia: 
+  Evelyn: implemented display for public events and general UI
+*/}
+
 import { useState, type SubmitEvent } from "react"
 import { useNavigate, Link, Navigate } from "react-router-dom"
 import AttendeeNavbar from "./AttendeeNavbar"

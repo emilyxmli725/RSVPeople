@@ -1,3 +1,9 @@
+{/*
+  Authors: Aurelia and Evelyn
+  Aurelia: 
+  Evelyn: Helped with general UI design and added publicizing the event feature
+*/}
+
 import confetti from "canvas-confetti"
 import OrganizerNavbar from "./OrganizerNavbar"
 import Footer from "./Footer"
@@ -11,7 +17,6 @@ import { useState, type SubmitEvent } from "react"
 import { useNavigate, Navigate } from "react-router-dom"
 import { useCurrentUser } from "../hooks/AuthContext"
 import { createEvent } from "../hooks/useEvents"
-
 
 function Event() {
   const navigate = useNavigate()
