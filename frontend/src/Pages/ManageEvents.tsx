@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent, type SubmitEvent } from "react"
+import { useMemo, useState, type ChangeEvent, type SubmitEvent } from "react"
 import { Navigate, Link } from "react-router-dom"
 import Navbar from "./OrganizerNavbar"
 import Footer from "./Footer"
@@ -7,6 +7,8 @@ import { useEvents, updateEvent, deleteEvent, type EventItem } from "../hooks/us
 import { fetchRsvpsForEvent, type RsvpItem } from "../hooks/useRsvps"
 import ConfirmDialog from "../components/ConfirmDialog"
 import CopyCodeButton from "../components/CopyCodeButton"
+import { BrandedSearchBar } from "../components/BrandedSearchBar"
+import { FiChevronDown } from "react-icons/fi"
 
 const field = "w-full min-w-0 max-w-full appearance-none text-base p-2 rounded bg-[#9BD4CB] text-slate-900 focus:outline-none focus:ring-2 focus:ring-white"
 const btn = "rounded px-4 py-2 font-semibold text-slate-900 hover:brightness-95"
@@ -117,7 +119,7 @@ function EventRow({ ev, onChanged }: { ev: EventItem; onChanged: () => void }) {
             <ul className="mt-3 space-y-1 rounded bg-white/10 p-3 text-sm">
               {rsvps === null ? <li>Loading…</li>
                 : rsvps.length === 0 ? <li>No RSVPs yet.</li>
-                : rsvps.map((r) => (
+                  : rsvps.map((r) => (
                     <li key={r.rsvpId}>
                       <span className="font-semibold">{r.attendeeName}</span> · {r.contactInfo}
                       {r.dietaryRestrictions && ` · ${r.dietaryRestrictions}`}
@@ -143,6 +145,40 @@ function EventRow({ ev, onChanged }: { ev: EventItem; onChanged: () => void }) {
 function ManageEvents() {
   const { user } = useCurrentUser()
   const { events, loading, fetchEvents } = useEvents(user?.id)
+  const [search, setSearch] = useState("")
+  const [dateFilter, setDateFilter] = useState("")
+  const [locationFilter, setLocationFilter] = useState("All")
+
+  const processedEvents = useMemo(() => {
+    let result = [...(events || [])]
+
+    if (dateFilter !== "") {
+      result = result.filter(ev =>
+        new Date(ev.eventDate).toLocaleDateString("en-CA") === dateFilter
+      )
+    }
+
+    if (locationFilter !== "All") {
+      result = result.filter(ev =>
+        ev.eventLocation === locationFilter
+      )
+    }
+
+    if (search.trim() !== "") {
+      const lowerSearch = search.trim().toLowerCase()
+
+      result = result.filter(ev =>
+        (ev.eventName || "").toLowerCase().includes(lowerSearch)
+      )
+    }
+
+    return result
+  }, [events, dateFilter, locationFilter, search])
+
+  const locations = [...new Set(events.map(ev => ev.eventLocation))]
+
+
+
 
   if (!user) return <Navigate to="/login" replace />
 
@@ -151,15 +187,72 @@ function ManageEvents() {
       <Navbar />
       <main className="flex-1 flex flex-col items-center px-6 py-10">
         <h1 className="text-5xl font-bold mb-10 text-[#f57b67]">Manage Events</h1>
+
+        <div className="flex flex-col md:flex-row gap-3 mb-6">
+
+          <BrandedSearchBar
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search by event name"
+            className="bg-white"
+          />
+
+          <input
+            type="date"
+            aria-label="Filter by date"
+            value={dateFilter}
+            onChange={(e) => setDateFilter(e.target.value)}
+            className="px-4 rounded-xl bg-[#9BD4CB]"
+          />
+
+        <div className="relative">
+          <select
+            aria-label="Filter by location"
+            value={locationFilter}
+            onChange={(e) => setLocationFilter(e.target.value)}
+            className="appearance-none px-4 py-2 rounded-xl bg-[#9BD4CB]"
+          >
+            <option value="All">All locations</option>
+
+            {locations.map(location => (
+              <option key={location} value={location}>
+                {location}
+              </option>
+            ))}
+          </select>
+
+          <span className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none">
+            <FiChevronDown />
+          </span>
+        </div>
+        </div>
+
         <div className="w-full max-w-4xl">
-          {loading && events.length === 0 ? <p>Loading…</p>
-          : events.length === 0 ? (
+          {loading && events.length === 0 ? (
+            <p>Loading…</p>
+
+          ) : events.length === 0 ? (
             <p className="text-lg">
-              No events yet. <Link to="/event" className="font-semibold underline">Create your first one!</Link>
+              No events yet.{" "}
+              <Link to="/event" className="font-semibold underline">
+                Create your first one!
+              </Link>
             </p>
+
+          ) : processedEvents.length === 0 ? (
+            <p className="text-lg">
+              No events match your search.
+            </p>
+
           ) : (
             <ul className="flex flex-col gap-6">
-              {events.map((ev) => <EventRow key={ev.eventId} ev={ev} onChanged={fetchEvents} />)}
+              {processedEvents.map((ev) => (
+                <EventRow
+                  key={ev.eventId}
+                  ev={ev}
+                  onChanged={fetchEvents}
+                />
+              ))}
             </ul>
           )}
         </div>
