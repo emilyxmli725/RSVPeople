@@ -1,37 +1,136 @@
-
-
 import { useState } from "react"
-import type { FormEvent } from "react"
-
-type Task = { id: number; text: string }
+import type { SubmitEvent } from "react"
+import { useCurrentUser } from "../hooks/AuthContext"
+import { useEvents } from "../hooks/useEvents"
+import { FiChevronDown } from "react-icons/fi"
+import {
+  useTodos,
+  createTodo,
+  deleteTodo,
+  toggleTodo
+} from "../hooks/useTodos"
 
 function TodoPopup() {
-  const [open, setOpen] = useState(false) //whether the popup panel is visible
-  const [tasks, setTasks] = useState<Task[]>([]) //tasks array
-  const [text, setText] = useState("") //what's in the input box
+  // Retrieve the organizer's events
+  const { user } = useCurrentUser()
+  const { events } = useEvents(user?.id)
 
-  function addTask(e: FormEvent) {
+  // Popup state
+  const [open, setOpen] = useState(false)
+  const [text, setText] = useState("")
+  const [actionError, setActionError] = useState("")
+  const [busy, setBusy] = useState(false)
+
+  // Currently selected event
+  const [selectedEventId, setSelectedEventId] =
+    useState<number | undefined>(undefined)
+
+  // Retrieve tasks for the selected event
+  const {
+    todos: tasks,
+    loading,
+    error,
+    fetchTodos
+  } = useTodos(selectedEventId)
+
+  async function run(action: () => Promise<void>) {
+    setActionError("")
+    setBusy(true)
+
+    try {
+      await action()
+    } catch (e) {
+      setActionError(
+        e instanceof Error ? e.message : "Something went wrong"
+      )
+    } finally {
+      await fetchTodos()
+      setBusy(false)
+    }
+  }
+
+  async function addTask(e: SubmitEvent) {
     e.preventDefault()
+
+    if (selectedEventId === undefined) {
+      setActionError("Please select an event first.")
+      return
+    }
+
     const trimmed = text.trim()
     if (!trimmed) return
-    setTasks([...tasks, { id: Date.now(), text: trimmed }]) //new array = old array + new task
-    setText("")
+
+    await run(async () => {
+      await createTodo(selectedEventId, trimmed)
+      setText("")
+    })
   }
 
-  function removeTask(id: number) {
-    setTasks(tasks.filter((t) => t.id !== id))
+  async function removeTask(id: number) {
+    await run(async () => {
+      await deleteTodo(id)
+    })
   }
 
-  function clearAll() {
-    setTasks([])
+  async function completeTask(id: number) {
+    await run(async () => {
+      await toggleTodo(id)
+    })
+  }
+
+  async function clearAll() {
+    await run(async () => {
+      const results = await Promise.allSettled(
+        tasks.map(task => deleteTodo(task.todoId))
+      )
+
+      if (results.some(result => result.status === "rejected")) {
+        throw new Error("Some tasks could not be deleted")
+      }
+    })
   }
 
   return (
     <>
-      {/* The popup panel */}
       {open && (
         <div className="fixed bottom-24 right-6 z-50 w-72 rounded-lg bg-[#6154A0] p-4 text-white shadow-xl">
-          <h2 className="mb-3 text-lg font-semibold">To-Do List</h2>
+
+          <h2 className="mb-3 text-lg font-semibold">
+            To-Do List
+          </h2>
+
+          <div className="relative mb-3">
+            <select
+              aria-label="Select event"
+              value={selectedEventId ?? ""}
+              onChange={(e) => {
+                setSelectedEventId(
+                  e.target.value === ""
+                    ? undefined
+                    : Number(e.target.value)
+                )
+                setActionError("")
+                setText("")
+              }}
+              disabled={busy}
+              className="w-full appearance-none rounded bg-[#9BD4CB] pl-3 pr-10 py-2 text-slate-900"
+            >
+              <option value="">Select an event</option>
+
+              {events.map((event) => (
+                <option
+                  key={event.eventId}
+                  value={event.eventId}
+                >
+                  {event.eventName}
+                </option>
+              ))}
+            </select>
+
+            <span className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-900">
+              <FiChevronDown />
+            </span>
+          </div>
 
           <form onSubmit={addTask} className="mb-3 flex gap-2">
             <input
@@ -39,30 +138,77 @@ function TodoPopup() {
               value={text}
               onChange={(e) => setText(e.target.value)}
               placeholder="Add a task..."
-              className="min-w-0 flex-1 rounded bg-white px-2 py-1 text-slate-900"
+              maxLength={255}
+              disabled={
+                selectedEventId === undefined || busy || loading
+              }
+              className="min-w-0 flex-1 rounded bg-white px-2 py-1 text-slate-900 disabled:opacity-50"
             />
+
             <button
               type="submit"
-              className="rounded bg-[#EB9486] px-3 py-1 font-semibold text-slate-900 hover:brightness-95"
+              disabled={
+                selectedEventId === undefined ||
+                busy ||
+                loading ||
+                !!error
+              }
+              className="rounded bg-[#EB9486] px-3 py-1 font-semibold text-slate-900 hover:brightness-95 disabled:opacity-50"
             >
               Add
             </button>
           </form>
 
-          {tasks.length === 0 ? (
+          {actionError && (
+            <p className="mb-3 text-sm text-[#f9e58e]">
+              {actionError}
+            </p>
+          )}
+
+          {selectedEventId === undefined ? (
+            <p className="text-sm opacity-80">
+              Select an event to view its tasks.
+            </p>
+
+          ) : loading ? (
+            <p className="text-sm opacity-80">Loading...</p>
+
+          ) : error ? (
+            <p className="text-sm text-[#f9e58e]">{error}</p>
+
+          ) : tasks.length === 0 ? (
             <p className="text-sm opacity-80">No tasks yet.</p>
+
           ) : (
             <ul className="max-h-48 space-y-1 overflow-y-auto">
-              {/* map turns each task into an <li> */}
               {tasks.map((task) => (
                 <li
-                  key={task.id}
+                  key={task.todoId}
                   className="flex items-center justify-between gap-2 rounded bg-[#7D7ABC] px-2 py-1"
                 >
-                  <span className="break-words">{task.text}</span>
+                  <input
+                    type="checkbox"
+                    checked={task.isCompleted}
+                    disabled={busy}
+                    onChange={() => completeTask(task.todoId)}
+                    aria-label={`Complete ${task.taskDescription}`}
+                    className="h-4 w-4 shrink-0 accent-[#9BD4CB]"
+                  />
+
+                  <span
+                    className={`min-w-0 flex-1 break-words ${
+                      task.isCompleted
+                        ? "line-through opacity-60"
+                        : ""
+                    }`}
+                  >
+                    {task.taskDescription}
+                  </span>
+
                   <button
-                    onClick={() => removeTask(task.id)}
-                    aria-label={`Remove ${task.text}`}
+                    onClick={() => removeTask(task.todoId)}
+                    disabled={busy}
+                    aria-label={`Remove ${task.taskDescription}`}
                     className="font-bold hover:text-[#EB9486]"
                   >
                     ✕
@@ -72,19 +218,21 @@ function TodoPopup() {
             </ul>
           )}
 
-          {/* if there's at least one task show the clear all button */}
-          {tasks.length > 0 && (
-            <button
-              onClick={clearAll}
-              className="mt-3 text-sm underline hover:text-[#EB9486]"
-            >
-              Clear all
-            </button>
+          {selectedEventId !== undefined &&
+            !loading &&
+            !error &&
+            tasks.length > 0 && (
+              <button
+                onClick={clearAll}
+                disabled={busy}
+                className="mt-3 text-sm underline hover:text-[#EB9486]"
+              >
+                Clear all
+              </button>
           )}
         </div>
       )}
 
-      {/* The toggle button */}
       <button
         onClick={() => setOpen(!open)}
         aria-label={open ? "Close to-do list" : "Open to-do list"}

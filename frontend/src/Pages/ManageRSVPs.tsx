@@ -1,10 +1,12 @@
-import { useState, type SubmitEvent } from "react"
+import { useMemo, useState, type SubmitEvent } from "react"
 import { Navigate, Link } from "react-router-dom"
 import Navbar from "./AttendeeNavbar"
 import Footer from "./Footer"
 import { useCurrentUser } from "../hooks/AuthContext"
 import { useMyRsvps, updateRsvp, deleteRsvp, type MyRsvp } from "../hooks/useRsvps"
 import ConfirmDialog from "../components/ConfirmDialog"
+import { BrandedSearchBar } from "../components/BrandedSearchBar"
+import { FiChevronDown } from "react-icons/fi"
 
 const field = "w-full p-2 rounded bg-[#9BD4CB] text-slate-900 placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-white"
 const btn = "rounded px-4 py-2 font-semibold text-slate-900 hover:brightness-95"
@@ -95,6 +97,37 @@ function RsvpRow({ r, onChanged }: { r: MyRsvp; onChanged: () => void }) {
 function ManageRsvps() {
   const { user } = useCurrentUser()
   const { rsvps, loading, fetchRsvps } = useMyRsvps(user?.id)
+  const [search, setSearch] = useState("")
+  const [dateFilter, setDateFilter] = useState("")
+  const [locationFilter, setLocationFilter] = useState("All")
+
+  const processedRsvps = useMemo(() => {
+    let result = [...(rsvps || [])]
+
+    if (dateFilter !== "") {
+      result = result.filter(r =>
+        new Date(r.eventDate).toLocaleDateString("en-CA") === dateFilter
+      )
+    }
+
+    if (locationFilter !== "All") {
+      result = result.filter(r =>
+        r.eventLocation === locationFilter
+      )
+    }
+
+    if (search.trim() !== "") {
+      const lowerSearch = search.trim().toLowerCase()
+
+      result = result.filter(r =>
+        (r.eventName || "").toLowerCase().includes(lowerSearch)
+      )
+    }
+
+    return result
+  }, [rsvps, dateFilter, locationFilter, search])
+
+  const locations = [...new Set(rsvps.map(r => r.eventLocation))]
 
   if (!user) return <Navigate to="/login" replace />
 
@@ -103,17 +136,73 @@ function ManageRsvps() {
       <Navbar />
       <main className="flex-1 flex flex-col items-center px-6 py-10">
         <h1 className="text-5xl font-bold mb-10 text-[#6154A0]">My RSVPs</h1>
+        <div className="flex flex-col md:flex-row gap-3 mb-6">
+
+          <BrandedSearchBar
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search by event name"
+            className="bg-white w-full md:w-96"
+          />
+
+          <input
+            type="date"
+            aria-label="Filter by date"
+            value={dateFilter}
+            onChange={(e) => setDateFilter(e.target.value)}
+            className="px-4 rounded-xl bg-[#9BD4CB]"
+          />
+
+          <div className="relative">
+            <select
+              aria-label="Filter by location"
+              value={locationFilter}
+              onChange={(e) => setLocationFilter(e.target.value)}
+              className="appearance-none pl-4 pr-10 py-2 rounded-xl bg-[#9BD4CB]"
+            >
+              <option value="All">All locations</option>
+
+              {locations.map(location => (
+                <option key={location} value={location}>
+                  {location}
+                </option>
+              ))}
+            </select>
+
+            <span className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none">
+              <FiChevronDown />
+            </span>
+          </div>
+        </div>
+
         <div className="w-full max-w-4xl">
-          {loading && rsvps.length === 0 ? <p>Loading…</p>
-            : rsvps.length === 0 ? (
-              <p className="text-lg">
-                No RSVPs yet. <Link to="/attendee" className="font-semibold underline">RSVP with a code!</Link>
-              </p>
-            ) : (
-              <ul className="flex flex-col gap-6">
-                {rsvps.map((r) => <RsvpRow key={r.rsvpId} r={r} onChanged={fetchRsvps} />)}
-              </ul>
-            )}
+          {loading && rsvps.length === 0 ? (
+            <p>Loading…</p>
+
+          ) : rsvps.length === 0 ? (
+            <p className="text-lg">
+              No RSVPs yet.{" "}
+              <Link to="/attendee" className="font-semibold underline">
+                RSVP with a code!
+              </Link>
+            </p>
+
+          ) : processedRsvps.length === 0 ? (
+            <p className="text-lg">
+              No RSVPs match your search.
+            </p>
+
+          ) : (
+            <ul className="flex flex-col gap-6">
+              {processedRsvps.map((r) => (
+                <RsvpRow
+                  key={r.rsvpId}
+                  r={r}
+                  onChanged={fetchRsvps}
+                />
+              ))}
+            </ul>
+          )}
         </div>
       </main>
       <Footer />

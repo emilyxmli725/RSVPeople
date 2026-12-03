@@ -86,8 +86,8 @@ function Organizer() {
         </div>
       </main>
 
-      <TodoPopup />
-      <Footer />
+    <TodoPopup />      
+    <Footer />
     </div>
   )
 }
