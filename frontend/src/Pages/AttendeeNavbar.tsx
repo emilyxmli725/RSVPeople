@@ -1,11 +1,12 @@
 {/*
   Authors: Aurelia and Evelyn
-  Aurelia: 
-  Evelyn: Helped with general UI design
+  Aurelia: Wrote navbar code w/ all links
+  Evelyn: Split navbar into organizer and attendee files, helped with general UI design
 */}
 
 import { Link, useNavigate } from "react-router-dom"
 import { useCurrentUser } from "../hooks/AuthContext"
+import logo from "../Images/logo_trimmed.png"
 
 function AttendeeNavbar() {
   const { user, setUser } = useCurrentUser()
@@ -22,8 +23,8 @@ function AttendeeNavbar() {
   return (
     <nav className="bg-[#6154A0] text-white shadow-md">
       <div className="max-w-screen-2xl mx-auto px-6 py-4 flex items-center justify-between">
-        <Link to={homePath} className="font-heading text-xl font-bold tracking-tight outline-none">
-          RSVPlease
+        <Link to={'/'} className="flex items-center">
+          <img src={logo} alt="RSVPlease" className="h-11 w-auto" />
         </Link>
 
         <ul className="flex items-center gap-6 text-sm font-medium">

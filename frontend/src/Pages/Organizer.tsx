@@ -1,7 +1,7 @@
 {/*
   Authors: Aurelia and Evelyn
-  Aurelia: 
-  Evelyn: Helped with general UI design
+  Aurelia: general UI, create events box, view events box
+  Evelyn: Helped with general UI design, color scheme
 */}
 
 import Navbar from "./OrganizerNavbar"
@@ -20,6 +20,7 @@ import { Navigate } from "react-router-dom"
 import { useCurrentUser } from "../hooks/AuthContext"
 import { useEvents } from "../hooks/useEvents"
 import CopyCodeButton from "../components/CopyCodeButton"
+import UrgencyBadge from "../components/UrgencyBadge"
 
 function Organizer() {
   const { user } = useCurrentUser()
@@ -46,7 +47,10 @@ function Organizer() {
                 <ul className="max-h-64 space-y-3 overflow-y-auto">
                   {events.map((ev) => (
                     <li key={ev.eventId} className="rounded bg-[#f77c69] p-3">
-                      <div className="font-semibold">{ev.eventName}</div>
+                      <div className="flex items-start justify-between gap-2">
+                        <span className="font-semibold">{ev.eventName}</span>
+                        <UrgencyBadge date={ev.eventDate} />
+                      </div>
                       <div className="text-sm">
                         {new Date(ev.eventDate).toLocaleString()} · {ev.eventLocation}
                       </div>

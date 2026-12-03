@@ -93,6 +93,7 @@ function SignUp() {
               autoComplete="new-password"
               placeholder="Password"
               required
+              minLength={6}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className={inputStyle}

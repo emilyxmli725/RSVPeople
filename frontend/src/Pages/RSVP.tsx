@@ -1,3 +1,6 @@
+{/*
+  Authors: Aurelia
+*/}
 import { useEffect, useState, type SubmitEvent } from "react"
 import { useSearchParams, useNavigate } from "react-router-dom"
 import AttendeeNavbar from "./OrganizerNavbar"
