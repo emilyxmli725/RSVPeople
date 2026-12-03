@@ -6,7 +6,6 @@
 
 import Navbar from "./OrganizerNavbar"
 import Footer from "./Footer"
-import TodoPopup from "./ToDoPopup"
 import { Link } from "react-router-dom"
 import {
   Card,
@@ -20,6 +19,7 @@ import { Navigate } from "react-router-dom"
 import { useCurrentUser } from "../hooks/AuthContext"
 import { useEvents } from "../hooks/useEvents"
 import CopyCodeButton from "../components/CopyCodeButton"
+import ToDoCard from "./ToDoCard"
 
 function Organizer() {
   const { user } = useCurrentUser()
@@ -32,8 +32,7 @@ function Organizer() {
       <main className="flex-1 flex flex-col items-center justify-center px-6 py-10">
         <h1 className="text-5xl font-bold mb-10 text-[#f57b67]">Organizer Home</h1>
 
-        <div className="grid w-full max-w-5xl gap-8 md:grid-cols-2">
-          <Card className="min-h-80 border-0 bg-[#f3998a] text-white shadow-md rounded-xl p-4">
+<div className="grid w-full max-w-7xl gap-8 md:grid-cols-2 lg:grid-cols-3 items-stretch">          <Card className="min-h-80 border-0 bg-[#f3998a] text-white shadow-md rounded-xl p-4">
             <CardHeader>
               <CardTitle className="text-2xl font-semibold">Manage Events</CardTitle>
             </CardHeader>
@@ -83,10 +82,11 @@ function Organizer() {
               </Link>
             </CardFooter>
           </Card>
-        </div>
-      </main>
 
-    <TodoPopup />      
+          <ToDoCard />
+        </div>
+        
+      </main>     
     <Footer />
     </div>
   )
