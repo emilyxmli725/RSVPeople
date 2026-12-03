@@ -1,3 +1,9 @@
+{/*
+  Authors: 
+  Emily: everything....
+  Evelyn: a few lines for public events feature
+*/}
+
 import { useCallback, useEffect, useState } from "react"
 import axios from "axios"
 

@@ -1,3 +1,9 @@
+{/*
+  Authors: 
+  Emily: everything....
+  Evelyn: slight modifications to align with frontend input
+*/}
+
 import { useCallback, useEffect, useState } from "react";
 import axios from "axios";
 

@@ -1,3 +1,9 @@
+{/*
+  Authors: Aurelia and Evelyn
+  Aurelia: 
+  Evelyn: Helped with general UI design
+*/}
+
 import Navbar from "./OrganizerNavbar"
 import Footer from "./Footer"
 import TodoPopup from "./ToDoPopup"

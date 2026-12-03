@@ -1,3 +1,6 @@
+{/*
+  Author: Evelyn
+*/}
 import { useCurrentUser } from "../hooks/AuthContext"
 
 function Footer() {

@@ -1,3 +1,9 @@
+{/*
+  Authors: Aurelia and Evelyn
+  Aurelia: 
+  Evelyn: Helped with general UI design
+*/}
+
 import { Link, useNavigate } from "react-router-dom"
 import { useCurrentUser } from "../hooks/AuthContext"
 
