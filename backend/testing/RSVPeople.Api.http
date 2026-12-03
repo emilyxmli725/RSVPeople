@@ -5,6 +5,7 @@
 @eventId = 1
 @eventCode = MB6KPNHC55
 @rsvpId = 1
+@todoId = 1
 
 ###############################################################################
 # 1. AUTHENTICATION (/api/auth)
@@ -159,3 +160,38 @@ Content-Type: application/json
 
 ### Delete RSVP
 DELETE {{baseUrl}}/api/rsvp/{{rsvpId}}
+
+###############################################################################
+# 5. Todos (/api/rsvp)
+###############################################################################
+
+### Get all Todos
+GET {{baseUrl}}/api/todos
+
+### Get Todos for an Event
+GET {{baseUrl}}/api/events/{{eventId}}/todos
+
+### Create a Todo for an Event
+POST {{baseUrl}}/api/events/{{eventId}}/todos
+Content-Type: application/json
+
+{
+  "taskDescription": "Generic Event Task",
+  "dueDate": "2026-12-02T19:00:00Z"
+}
+
+### Toggle the bool for a Todo
+PUT {{baseUrl}}/api/todos/{{todoId}}/toggleComplete
+
+### Update Todo
+PUT {{baseUrl}}/api/todos/{{todoId}}
+Content-Type: application/json
+
+{
+  "taskDescription": "Updated Todo",
+  "isCompleted": true
+}
+
+### Delete Todo
+DELETE {{baseUrl}}/api/todos/{{todoId}}
+
