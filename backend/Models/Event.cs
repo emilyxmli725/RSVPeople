@@ -1,6 +1,9 @@
 using System;
 using System.ComponentModel.DataAnnotations;
 
+//Emily Li 261230570
+// created the Event model to define the structure of the User entity, including its properties and relationships
+
 namespace RSVPeople.Api.Models;
 
 public class Event
