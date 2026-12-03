@@ -1,6 +1,15 @@
+{/*
+  Authors: 
+  Emily: everything....
+  Evelyn: slight modifications to align with frontend input
+*/}
+
 import { useCallback, useEffect, useState } from "react";
 import axios from "axios";
 
+// Emily Li 261230570
+// created the useUsers hook to manage user-related operations, including fetching, updating, and deleting users, as well as handling authentication (signup and login).
+// created as example for other hooks to follow 
 export interface User {
   id: number;
   email: string;

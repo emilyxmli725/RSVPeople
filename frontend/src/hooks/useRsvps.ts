@@ -38,8 +38,10 @@ export function useMyRsvpEvents(attendeeId?: number) {
     if (attendeeId === undefined) return
     setLoading(true)
     try {
-      const { data } = await axios.get<EventItem[]>(`/api/rsvp/my-events/${attendeeId}`)
-      setEvents(Array.isArray(data) ? data : [])
+      const { data } = await axios.get<RsvpItem[]>(`/api/rsvp/my-events/${attendeeId}`)
+      const rsvps = Array.isArray(data) ? data : []
+      const byId = await fetchEventsById(rsvps.map((r) => r.eventId))
+      setEvents([...byId.values()])
     } catch {
       setEvents([])
     } finally {
@@ -89,8 +91,24 @@ export function useMyRsvps(attendeeId?: number) {
     if (attendeeId === undefined) return
     setLoading(true)
     try {
-      const { data } = await axios.get<MyRsvp[]>(`/api/rsvp/mine/${attendeeId}`)
-      setRsvps(Array.isArray(data) ? data : [])
+      const { data } = await axios.get<RsvpItem[]>(`/api/rsvp/my-events/${attendeeId}`)
+      const list = Array.isArray(data) ? data : []
+      const byId = await fetchEventsById(list.map((r) => r.eventId))
+      setRsvps(
+        list.map((r) => {
+          const ev = byId.get(r.eventId)
+          return {
+            rsvpId: r.rsvpId,
+            eventId: r.eventId,
+            eventName: ev?.eventName ?? "Event unavailable",
+            eventLocation: ev?.eventLocation ?? "",
+            eventDate: ev?.eventDate ?? "",
+            attendeeName: r.attendeeName,
+            contactInfo: r.contactInfo,
+            dietaryRestrictions: r.dietaryRestrictions,
+          }
+        })
+      )
     } catch {
       setRsvps([])
     } finally {
@@ -119,4 +137,16 @@ export async function deleteRsvp(rsvpId: number) {
   } catch (err) {
     throw new Error(getErrorMessage(err, "Could not cancel RSVP"))
   }
+}
+
+async function fetchEventsById(ids: number[]): Promise<Map<number, EventItem>> {
+  const unique = [...new Set(ids)]
+  const results = await Promise.all(
+    unique.map((id) =>
+      axios.get<EventItem>(`/api/event/${id}`).then((r) => r.data).catch(() => null)
+    )
+  )
+  const map = new Map<number, EventItem>()
+  results.forEach((ev) => { if (ev) map.set(ev.eventId, ev) })
+  return map
 }

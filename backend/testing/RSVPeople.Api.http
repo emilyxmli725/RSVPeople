@@ -1,10 +1,11 @@
-@baseUrl = http://localhost:5141
+@baseUrl = http://localhost:5241
 
-@organizerId = 3
-@attendeeId = 4
+@organizerId = 1
+@attendeeId = 2
 @eventId = 1
-@eventCode = TEST123
+@eventCode = MB6KPNHC55
 @rsvpId = 1
+@todoId = 1
 
 ###############################################################################
 # 1. AUTHENTICATION (/api/auth)
@@ -19,7 +20,7 @@ Content-Type: application/json
   "password": "password123",
   "firstName": "Org",
   "lastName": "User",
-  "role": "org"
+  "role": "organizer"
 }
 
 ### Signup - Attendee
@@ -34,12 +35,21 @@ Content-Type: application/json
   "role": "attendee"
 }
 
-### Login
+### Login - Organizer
 POST {{baseUrl}}/api/auth/login
 Content-Type: application/json
 
 {
   "email": "organizer@example.com",
+  "password": "password123"
+}
+
+### Login - Attendee
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "attendee@example.com",
   "password": "password123"
 }
 
@@ -73,21 +83,21 @@ DELETE {{baseUrl}}/api/users/{{attendeeId}}
 GET {{baseUrl}}/api/event
 
 ### Get events by organizer ID
-GET {{baseUrl}}/api/event/organizer/organizerId?organizerId={{organizerId}}
+GET {{baseUrl}}/api/event/organizer/{{organizerId}}
 
 ### Get event by event ID
-GET {{baseUrl}}/api/event/eventId?eventId={{eventId}}
+GET {{baseUrl}}/api/event/{{eventId}}
 
 ### Get event by event code
-GET {{baseUrl}}/api/event/code?eventCode={{eventCode}}
+GET {{baseUrl}}/api/event/code/{{eventCode}}
 
 ### Create event
-# Note: CreateEventRequest currently requires Organizer and Rsvps fields in the payload
 POST {{baseUrl}}/api/event
 Content-Type: application/json
 
 {
   "organizerId": {{organizerId}},
+  "isPublic": true,
   "eventCode": "LAUNCH01",
   "eventName": "Launch Party",
   "eventDesc": "Opening celebration",
@@ -96,18 +106,22 @@ Content-Type: application/json
 }
 
 ### Update event
-PUT {{baseUrl}}/api/event/eventId?eventId={{eventId}}
+PUT {{baseUrl}}/api/event/{{eventId}}
 Content-Type: application/json
 
 {
   "eventName": "Updated Event Name",
   "eventDesc": "Updated description",
+  "isPublic": false,
   "eventLocation": "McConnell Engineering",
   "eventDate": "2026-12-02T19:00:00Z"
 }
 
 ### Delete event
-DELETE {{baseUrl}}/api/event/eventId?eventId={{eventId}}
+DELETE {{baseUrl}}/api/event/{{eventId}}
+
+### Get Public Events
+GET {{baseUrl}}/api/event/public
 
 ###############################################################################
 # 4. RSVPs (/api/rsvp)
@@ -117,13 +131,13 @@ DELETE {{baseUrl}}/api/event/eventId?eventId={{eventId}}
 GET {{baseUrl}}/api/rsvp
 
 ### Get events an attendee has RSVPed to
-GET {{baseUrl}}/api/rsvp/my-events/attendeeId?attendeeId={{attendeeId}}
+GET {{baseUrl}}/api/rsvp/my-events/{{attendeeId}}
 
 ### Get RSVPs for a specific event
-GET {{baseUrl}}/api/rsvp/eventId?eventId={{eventId}}
+GET {{baseUrl}}/api/rsvp/event/{{eventId}}
 
 ### Create RSVP
-POST {{baseUrl}}/api/rsvp/createRsvp
+POST {{baseUrl}}/api/rsvp
 Content-Type: application/json
 
 {
@@ -135,7 +149,7 @@ Content-Type: application/json
 }
 
 ### Update RSVP
-PUT {{baseUrl}}/api/rsvp/rsvpId?rsvpId={{rsvpId}}
+PUT {{baseUrl}}/api/rsvp/{{rsvpId}}
 Content-Type: application/json
 
 {
@@ -145,4 +159,39 @@ Content-Type: application/json
 }
 
 ### Delete RSVP
-DELETE {{baseUrl}}/api/rsvp/rsvpId?rsvpId={{rsvpId}}
+DELETE {{baseUrl}}/api/rsvp/{{rsvpId}}
+
+###############################################################################
+# 5. Todos (/api/rsvp)
+###############################################################################
+
+### Get all Todos
+GET {{baseUrl}}/api/todos
+
+### Get Todos for an Event
+GET {{baseUrl}}/api/events/{{eventId}}/todos
+
+### Create a Todo for an Event
+POST {{baseUrl}}/api/events/{{eventId}}/todos
+Content-Type: application/json
+
+{
+  "taskDescription": "Generic Event Task",
+  "dueDate": "2026-12-02T19:00:00Z"
+}
+
+### Toggle the bool for a Todo
+PUT {{baseUrl}}/api/todos/{{todoId}}/toggleComplete
+
+### Update Todo
+PUT {{baseUrl}}/api/todos/{{todoId}}
+Content-Type: application/json
+
+{
+  "taskDescription": "Updated Todo",
+  "isCompleted": true
+}
+
+### Delete Todo
+DELETE {{baseUrl}}/api/todos/{{todoId}}
+

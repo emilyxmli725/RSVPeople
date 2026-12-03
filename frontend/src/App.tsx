@@ -1,3 +1,7 @@
+{/*
+  Authors: Evelyn and Aurelia
+*/}
+
 import { BrowserRouter, Routes, Route } from "react-router-dom"
 import Home from "./Pages/Home"
 import Attendee from "./Pages/Attendee"
@@ -10,6 +14,8 @@ import SignUp from "./Pages/SignUp"
 import LogIn from "./Pages/LogIn"
 import ManageEvents from "./Pages/ManageEvents"
 import ManageRSVPs from "./Pages/ManageRSVPs"
+import ViewEvent from "./Pages/ViewEvent"
+
 
 function App() {
   return (
@@ -26,6 +32,7 @@ function App() {
         <Route path="/login" element={<LogIn />}/>
         <Route path="/manage" element={<ManageEvents />}/>
         <Route path="/managersvps" element={<ManageRSVPs />}/>
+        <Route path="/viewevent" element={<ViewEvent />}/>
 
       </Routes>
     </BrowserRouter>

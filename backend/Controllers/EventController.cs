@@ -9,6 +9,12 @@ using System.Diagnostics;
 
 namespace RSVPeople.Api.Controllers;
 
+/*
+    Ian Ma
+    261210003
+    All Apis in file
+*/
+
 [ApiController]
 [Route("api/[controller]")]
 public class EventController : ControllerBase
@@ -28,6 +34,7 @@ public class EventController : ControllerBase
             .Select(e => new EventResponse(
                 e.EventId,
                 e.OrganizerId,
+                e.IsPublic,
                 e.EventCode,
                 e.EventName,
                 e.EventDesc,
@@ -40,7 +47,7 @@ public class EventController : ControllerBase
         return Ok(events);
     }
 
-    // GET /api/event/{organizerId}
+    // GET /api/event/organizer/{organizerId}
     [HttpGet("organizer/{organizerId}")]
     public async Task<ActionResult<List<EventResponse>>> GetEventsByOrganizerId(int organizerId)
     {
@@ -61,6 +68,7 @@ public class EventController : ControllerBase
             .Select(e => new EventResponse(
                 e.EventId,
                 e.OrganizerId,
+                e.IsPublic,
                 e.EventCode,
                 e.EventName,
                 e.EventDesc,
@@ -87,6 +95,7 @@ public class EventController : ControllerBase
         var newEvent = new EventResponse(
             curEvent.EventId,
             curEvent.OrganizerId,
+            curEvent.IsPublic,
             curEvent.EventCode,
             curEvent.EventName,
             curEvent.EventDesc,
@@ -108,6 +117,7 @@ public class EventController : ControllerBase
             .Select(e => new EventResponse(
                 e.EventId,
                 e.OrganizerId,
+                e.IsPublic,
             e.EventCode,
             e.EventName,
             e.EventDesc,
@@ -164,6 +174,7 @@ public class EventController : ControllerBase
         {
             OrganizerId = organizerId,
             EventCode = code.Trim(),
+            IsPublic = request.IsPublic,
             EventName = request.EventName.Trim(),
             EventDesc = request.EventDesc?.Trim(),
             EventLocation = request.EventLocation.Trim(),
@@ -177,6 +188,7 @@ public class EventController : ControllerBase
         var returnEvent = new EventResponse(
             newEvent.EventId,
             newEvent.OrganizerId,
+            newEvent.IsPublic,
             newEvent.EventCode,
             newEvent.EventName,
             newEvent.EventDesc,
@@ -219,11 +231,14 @@ public class EventController : ControllerBase
             curEvent.EventDate = request.EventDate.Value;
         }
 
+        curEvent.IsPublic = request.IsPublic;
+
         await _db.SaveChangesAsync();
 
         var returnEvent = new EventResponse(
             curEvent.EventId,
             curEvent.OrganizerId,
+            curEvent.IsPublic,
             curEvent.EventCode,
             curEvent.EventName,
             curEvent.EventDesc,
@@ -250,5 +265,32 @@ public class EventController : ControllerBase
         await _db.SaveChangesAsync();
 
         return NoContent();
+    }
+
+    // GET /api/event/public
+    [HttpGet("public")]
+    public async Task<ActionResult<List<EventResponse>>> GetPublicEvents()
+    {
+        var publicEvents = await _db.Events
+            .Where(e => e.IsPublic == true)
+            .Select(e => new EventResponse(
+                e.EventId,
+                e.OrganizerId,
+                e.IsPublic,
+                e.EventCode,
+                e.EventName,
+                e.EventDesc,
+                e.EventLocation,
+                e.EventDate,
+                e.EventCreateTime
+            ))
+            .ToListAsync();
+
+        if (publicEvents is null)
+        {
+            return NotFound(new { message = "Public Events not found." });
+        }
+        
+        return Ok(publicEvents);
     }
 }

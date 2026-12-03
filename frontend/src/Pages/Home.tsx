@@ -1,8 +1,15 @@
+{/*
+  Authors: Aurelia and Evelyn
+  Both: Helped with general UI design
+  Aurelia: 
+*/}
+
 import { Link } from "react-router-dom"
 import { ConfettiBackground } from "./ConfettiBg"
 import logo from "../Images/logo_trimmed.png"
 import { useEffect } from "react"
 import { useCurrentUser } from "../hooks/AuthContext"
+
 
 function Home() {
   //clear any existing user from before
@@ -27,7 +34,6 @@ function Home() {
         </Link>
 
       </div>
-
     </div>
   )
 }

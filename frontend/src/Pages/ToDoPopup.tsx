@@ -1,18 +1,20 @@
+
+
 import { useState } from "react"
 import type { FormEvent } from "react"
 
 type Task = { id: number; text: string }
 
 function TodoPopup() {
-  const [open, setOpen] = useState(false)
-  const [tasks, setTasks] = useState<Task[]>([])
-  const [text, setText] = useState("")
+  const [open, setOpen] = useState(false) //whether the popup panel is visible
+  const [tasks, setTasks] = useState<Task[]>([]) //tasks array
+  const [text, setText] = useState("") //what's in the input box
 
   function addTask(e: FormEvent) {
     e.preventDefault()
     const trimmed = text.trim()
     if (!trimmed) return
-    setTasks([...tasks, { id: Date.now(), text: trimmed }])
+    setTasks([...tasks, { id: Date.now(), text: trimmed }]) //new array = old array + new task
     setText("")
   }
 
@@ -51,6 +53,7 @@ function TodoPopup() {
             <p className="text-sm opacity-80">No tasks yet.</p>
           ) : (
             <ul className="max-h-48 space-y-1 overflow-y-auto">
+              {/* map turns each task into an <li> */}
               {tasks.map((task) => (
                 <li
                   key={task.id}
@@ -69,6 +72,7 @@ function TodoPopup() {
             </ul>
           )}
 
+          {/* if there's at least one task show the clear all button */}
           {tasks.length > 0 && (
             <button
               onClick={clearAll}

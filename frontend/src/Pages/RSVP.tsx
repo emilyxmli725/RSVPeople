@@ -1,6 +1,6 @@
 import { useEffect, useState, type SubmitEvent } from "react"
 import { useSearchParams, useNavigate } from "react-router-dom"
-import Navbar from "./Navbar"
+import AttendeeNavbar from "./OrganizerNavbar"
 import Footer from "./Footer"
 import { useCurrentUser } from "../hooks/AuthContext"
 import { fetchEventByCode, createRsvp } from "../hooks/useRsvps"
@@ -49,7 +49,7 @@ function RSVP() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#fbf5dc] text-slate-900">
-      <Navbar />
+      <AttendeeNavbar />
 
       <main className="flex-1 flex flex-col items-center justify-center px-6 py-10">
         <h1 className="text-4xl font-bold mb-8 text-[#6154A0]">
