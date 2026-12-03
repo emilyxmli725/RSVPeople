@@ -83,51 +83,53 @@ function Attendee() {
 
           </div>
 
-          {/* right card*/}
-          <div className="flex min-h-80 flex-col rounded-xl bg-[#7D7ABC] p-10 text-white shadow-md">
-            <h2 className="mb-4 text-2xl font-semibold">Events in your community</h2>
+{/* right card*/}
+<div className="flex min-h-80 flex-col rounded-xl bg-[#7D7ABC] p-10 text-white shadow-md">
+  <h2 className="mb-4 text-2xl font-semibold">Events in your community</h2>
 
+  {/* fills the rest of the panel; the cards scroll inside it */}
+  <div className="relative min-h-96 flex-1">
+    <div className="absolute inset-0 overflow-y-auto">
+      {loadingPublic ? (
+        <p>Loading…</p>
+      ) : publicEvents.length === 0 ? (
+        <p>No public events right now.</p>
+      ) : (
+        <div className="grid content-start gap-6 sm:grid-cols-2">
+          {publicEvents.map((ev) => (
+            <Card
+              key={ev.eventId}
+              className="h-45 gap-2 border-0 bg-[#F3DE8A] py-4 text-slate-900 shadow-md"
+            >
+              <CardHeader>
+                <CardTitle className="line-clamp-2 text-lg font-semibold leading-tight">
+                  {ev.eventName}
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="flex-1 text-sm">
+                <p>
+                  {new Date(ev.eventDate).toLocaleString([], {
+                    dateStyle: "medium",
+                    timeStyle: "short",
+                  })}
+                </p>
+                <p className="truncate">{ev.eventLocation}</p>
+              </CardContent>
+              <CardFooter>
+                <Link
+                  to={`/viewevent?code=${encodeURIComponent(ev.eventCode)}`}
+                  className="w-full rounded bg-[#EB9486] py-2 text-center font-semibold text-slate-900 transition hover:brightness-95">
+                  View Event
+                </Link>
+              </CardFooter>
+            </Card>
+          ))}
+        </div>
+      )}
+    </div>
+  </div>
+</div>
 
-            <div className="mb-6 h-90 overflow-y-auto">
-              {loadingPublic ? (
-                <p>Loading…</p>
-              ) : publicEvents.length === 0 ? (
-                <p>No public events right now.</p>
-              ) : (
-                <div className="grid content-start gap-4 sm:grid-cols-2">
-                  {publicEvents.map((ev) => (
-                    <Card
-                      key={ev.eventId}
-                      className="h-45 gap-2 border-0 bg-[#F3DE8A] py-4 text-slate-900 shadow-md"
-                    >
-                      <CardHeader>
-                        <CardTitle className="line-clamp-2 text-lg font-semibold leading-tight">
-                          {ev.eventName}
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent className="flex-1 text-sm">
-                        <p>
-                          {new Date(ev.eventDate).toLocaleString([], {
-                            dateStyle: "medium",
-                            timeStyle: "short",
-                          })}
-                        </p>
-                        <p className="truncate">{ev.eventLocation}</p>
-                      </CardContent>
-                      <CardFooter>
-                        <Link
-                          to={`/rsvp?code=${encodeURIComponent(ev.eventCode)}`}
-                          className="w-full rounded bg-[#EB9486] py-2 text-center font-semibold text-slate-900 transition hover:brightness-95">
-                          View Event
-                        </Link>
-                      </CardFooter>
-                    </Card>
-                  ))}
-                </div>
-              )}
-            </div>
-
-          </div>
         </div>
 
       </main>
