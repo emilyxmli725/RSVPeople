@@ -23,10 +23,6 @@ function Home() {
 
       <h2 className="text-3xl mt-10 mb-10">Your hub for campus events</h2>
 
-      <h2 className="text-xl mb-10">Create events and share the codes with your friends and club members, 
-        or join as an attendee and enter your organizer's RSVP code - or search public events!
-      </h2>
-
       <div className="flex gap-4">
 
         <Link to="/signup" className="bg-[#9BD4CB] text-2xl text-slate-600 px-18 py-5 rounded-lg">
