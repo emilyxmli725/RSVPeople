@@ -1,7 +1,7 @@
 {/*
   Authors: Aurelia and Evelyn
-  Aurelia: 
-  Evelyn (261222673): implemented search bar, date filter and location filter.
+  Aurelia: Implemented dynamic rsvp display
+  Evelyn (261222673): Implemented search bar, date filter and location filter.
 */}
 
 import { useMemo, useState, type SubmitEvent } from "react"
@@ -11,6 +11,7 @@ import Footer from "./Footer"
 import { useCurrentUser } from "../hooks/AuthContext"
 import { useMyRsvps, updateRsvp, deleteRsvp, type MyRsvp } from "../hooks/useRsvps"
 import ConfirmDialog from "../components/ConfirmDialog"
+import UrgencyBadge from "../components/UrgencyBadge"
 import { BrandedSearchBar } from "../components/BrandedSearchBar"
 import { FiChevronDown } from "react-icons/fi"
 
@@ -55,7 +56,10 @@ function RsvpRow({ r, onChanged }: { r: MyRsvp; onChanged: () => void }) {
 
   return (
     <li className="rounded-xl bg-[#6154A0] p-6 text-white shadow-md">
-      <h2 className="text-2xl font-semibold">{r.eventName}</h2>
+      <div className="flex flex-wrap items-center gap-2">
+        <h2 className="text-2xl font-semibold">{r.eventName}</h2> 
+        <UrgencyBadge date={r.eventDate} /> 
+      </div>
       <p className="mb-3 text-sm">{new Date(r.eventDate).toLocaleString()} · {r.eventLocation}</p>
 
       {editing ? (
@@ -135,6 +139,12 @@ function ManageRsvps() {
 
   const locations = [...new Set(rsvps.map(r => r.eventLocation))]
 
+  const PAGE_SIZE = 6
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
+
+  const shownRsvps = rsvps.slice(0, visibleCount)
+  const remaining = rsvps.length - shownRsvps.length
+
   if (!user) return <Navigate to="/login" replace />
 
   return (
@@ -182,6 +192,26 @@ function ManageRsvps() {
         </div>
 
         <div className="w-full max-w-4xl">
+          {loading && rsvps.length === 0 ? <p>Loading…</p>
+            : rsvps.length === 0 ? (
+              <p className="text-lg">
+                No RSVPs yet. <Link to="/attendee" className="font-semibold underline">RSVP with a code!</Link>
+              </p>
+            ) : (
+              <>
+                <ul className="flex flex-col gap-6">
+                  {shownRsvps.map((r) => <RsvpRow key={r.rsvpId} r={r} onChanged={fetchRsvps} />)}
+                </ul>
+
+                {remaining > 0 && (
+                  <button
+                    onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+                    className="mx-auto mt-6 block rounded-xl bg-[#EB9486] px-6 py-3 font-semibold text-slate-900 transition hover:brightness-95">
+                    Load more ({remaining} remaining)
+                  </button>
+                )}
+              </>
+            )}
           {loading && rsvps.length === 0 ? (
             <p>Loading…</p>
 

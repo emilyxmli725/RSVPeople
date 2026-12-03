@@ -1,6 +1,6 @@
 {/*
   Authors: Aurelia and Evelyn
-  Aurelia: 
+  Aurelia: All elements on page aside from Evelyn's accessibility comments
   Evelyn (261222673): Added comments for website accessibility
 */}
 

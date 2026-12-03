@@ -1,10 +1,10 @@
 {/*
   Authors: Aurelia and Evelyn
-  Aurelia: 
-  Evelyn (261222673): implemented search bar, date filter and location filter.
+  Aurelia: Implemented dynamic event display as well as viewing rsvps for each event
+  Evelyn (261222673): Implemented search bar, date filter and location filter.
 */}
 
-import { useMemo, useState, type ChangeEvent, type SubmitEvent } from "react"
+import { useMemo, useState, useEffect, type ChangeEvent, type SubmitEvent } from "react"
 import { Navigate, Link } from "react-router-dom"
 import Navbar from "./OrganizerNavbar"
 import Footer from "./Footer"
@@ -15,9 +15,16 @@ import ConfirmDialog from "../components/ConfirmDialog"
 import CopyCodeButton from "../components/CopyCodeButton"
 import { BrandedSearchBar } from "../components/BrandedSearchBar"
 import { FiChevronDown } from "react-icons/fi"
+import UrgencyBadge from "../components/UrgencyBadge"
 
 const field = "w-full min-w-0 max-w-full appearance-none text-base p-2 rounded bg-[#9BD4CB] text-slate-900 focus:outline-none focus:ring-2 focus:ring-white"
 const btn = "rounded px-4 py-2 font-semibold text-slate-900 hover:brightness-95"
+
+const toLocalInput = (iso: string) => {
+  const d = new Date(iso)
+  const p = (n: number) => String(n).padStart(2, "0")
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`
+}
 
 function EventRow({ ev, onChanged }: { ev: EventItem; onChanged: () => void }) {
   const [editing, setEditing] = useState(false)
@@ -29,7 +36,7 @@ function EventRow({ ev, onChanged }: { ev: EventItem; onChanged: () => void }) {
     eventName: ev.eventName,
     eventDesc: ev.eventDesc ?? "",
     eventLocation: ev.eventLocation,
-    eventDate: ev.eventDate.slice(0, 16),
+    eventDate: toLocalInput(ev.eventDate),
     isPublic: ev.isPublic,
   })
 
@@ -103,7 +110,10 @@ function EventRow({ ev, onChanged }: { ev: EventItem; onChanged: () => void }) {
         <>
           <div className="flex flex-wrap items-start justify-between gap-3 ">
             <div>
-              <h2 className="text-2xl font-semibold">{ev.eventName}</h2>
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="text-2xl font-semibold">{ev.eventName}</h2>
+                <UrgencyBadge date={ev.eventDate} />
+              </div>
               <p className="text-sm">{new Date(ev.eventDate).toLocaleString()} · {ev.eventLocation}</p>
               <p className="text-sm flex items-center">
                 Code: <span className="font-mono text-lg tracking-widest ml-1">{ev.eventCode}</span>
@@ -154,6 +164,13 @@ function ManageEvents() {
   const [search, setSearch] = useState("")
   const [dateFilter, setDateFilter] = useState("")
   const [locationFilter, setLocationFilter] = useState("All")
+  const PAGE_SIZE = 6
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
+
+  // go back to the first 6 whenever the filters change
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE)
+  }, [search, dateFilter, locationFilter])
 
   const processedEvents = useMemo(() => {
     let result = [...(events || [])]
@@ -180,11 +197,10 @@ function ManageEvents() {
 
     return result
   }, [events, dateFilter, locationFilter, search])
+  const shownEvents = processedEvents.slice(0, visibleCount)
+  const remaining = processedEvents.length - shownEvents.length
 
   const locations = [...new Set(events.map(ev => ev.eventLocation))]
-
-
-
 
   if (!user) return <Navigate to="/login" replace />
 
@@ -251,15 +267,21 @@ function ManageEvents() {
             </p>
 
           ) : (
-            <ul className="flex flex-col gap-6">
-              {processedEvents.map((ev) => (
-                <EventRow
-                  key={ev.eventId}
-                  ev={ev}
-                  onChanged={fetchEvents}
-                />
-              ))}
-            </ul>
+            <>
+              <ul className="flex flex-col gap-6">
+                {shownEvents.map((ev) => (
+                  <EventRow key={ev.eventId} ev={ev} onChanged={fetchEvents} />
+                ))}
+              </ul>
+
+              {remaining > 0 && (
+                <button
+                  onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+                  className="mx-auto mt-6 block rounded-xl bg-[#F3DE8A] px-6 py-3 font-semibold text-slate-900 transition hover:brightness-95">
+                  Load more ({remaining} remaining)
+                </button>
+              )}
+            </>
           )}
         </div>
       </main>

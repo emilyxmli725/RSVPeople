@@ -7,13 +7,13 @@ using RSVPeople.Api.Data;
 using System.Security.Cryptography;
 using System.Diagnostics;
 
-namespace RSVPeople.Api.Controllers;
-
 /*
     Ian Ma
     261210003
-    All Apis in file
+    All Api endpoints in file
 */
+
+namespace RSVPeople.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
