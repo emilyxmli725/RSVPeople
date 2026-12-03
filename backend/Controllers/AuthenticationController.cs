@@ -5,8 +5,9 @@ using RSVPeople.Api.Data;
 using RSVPeople.Api.Dtos;
 using RSVPeople.Api.Models;
 
+//Emily Li 261230570
+// created all auth api endpoints for signup and login, including hashing and verifying passwords
 namespace RSVPeople.Api.Controllers;
-
 [ApiController]
 [Route("api/auth")]
 public class AuthController : ControllerBase
