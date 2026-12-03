@@ -1,7 +1,7 @@
 {/*
   Authors: Aurelia and Evelyn
   Both: Helped with general UI design
-  Aurelia: 
+  Aurelia: Confetti (see confettibg file), drew logo using Procreate
 */}
 
 import { Link } from "react-router-dom"
@@ -22,6 +22,10 @@ function Home() {
       <img src={logo} className="w-164 max-w-full h-auto"/>
 
       <h2 className="text-3xl mt-10 mb-10">Your hub for campus events</h2>
+
+      <h2 className="text-xl mb-10">Create events and share the codes with your friends and club members, 
+        or join as an attendee and enter your organizer's RSVP code - or search public events!
+      </h2>
 
       <div className="flex gap-4">
 

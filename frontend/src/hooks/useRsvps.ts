@@ -1,6 +1,10 @@
+{/*
+  Authors: Aurelia
+*/}
 import { useCallback, useEffect, useState } from "react"
 import axios from "axios"
 import { getErrorMessage, type EventItem } from "./useEvents"
+import { sortBySoonest } from "../utils/eventTiming"
 
 export interface CreateRsvpInput {
   eventId: number
@@ -41,7 +45,7 @@ export function useMyRsvpEvents(attendeeId?: number) {
       const { data } = await axios.get<RsvpItem[]>(`/api/rsvp/my-events/${attendeeId}`)
       const rsvps = Array.isArray(data) ? data : []
       const byId = await fetchEventsById(rsvps.map((r) => r.eventId))
-      setEvents([...byId.values()])
+      setEvents(sortBySoonest([...byId.values()], (e) => e.eventDate))
     } catch {
       setEvents([])
     } finally {
@@ -95,19 +99,22 @@ export function useMyRsvps(attendeeId?: number) {
       const list = Array.isArray(data) ? data : []
       const byId = await fetchEventsById(list.map((r) => r.eventId))
       setRsvps(
-        list.map((r) => {
-          const ev = byId.get(r.eventId)
-          return {
-            rsvpId: r.rsvpId,
-            eventId: r.eventId,
-            eventName: ev?.eventName ?? "Event unavailable",
-            eventLocation: ev?.eventLocation ?? "",
-            eventDate: ev?.eventDate ?? "",
-            attendeeName: r.attendeeName,
-            contactInfo: r.contactInfo,
-            dietaryRestrictions: r.dietaryRestrictions,
-          }
-        })
+        sortBySoonest(
+          list.map((r) => {
+            const ev = byId.get(r.eventId)
+            return {
+              rsvpId: r.rsvpId,
+              eventId: r.eventId,
+              eventName: ev?.eventName ?? "Event unavailable",
+              eventLocation: ev?.eventLocation ?? "",
+              eventDate: ev?.eventDate ?? "",
+              attendeeName: r.attendeeName,
+              contactInfo: r.contactInfo,
+              dietaryRestrictions: r.dietaryRestrictions,
+            }
+          }),
+          (r) => r.eventDate
+        )
       )
     } catch {
       setRsvps([])

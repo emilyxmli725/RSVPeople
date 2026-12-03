@@ -1,7 +1,7 @@
 {/*
   Authors: Aurelia and Evelyn
-  Aurelia: 
-  Evelyn: Helped with general UI design and added publicizing the event feature
+  Aurelia: All code & hook hookups etc aside from what Evelyn added (public event checkbox & call)
+  Evelyn: Color scheme, helped with general UI design and added publicizing the event feature
 */}
 
 import confetti from "canvas-confetti"

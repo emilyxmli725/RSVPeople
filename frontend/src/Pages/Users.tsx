@@ -1,3 +1,6 @@
+{/*
+  Authors: Emily
+*/}
 import { type SubmitEvent, useState } from "react";
 import { useAuth, useUsers } from "../hooks/useUsers";
 
