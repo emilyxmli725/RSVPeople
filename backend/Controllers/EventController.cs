@@ -9,6 +9,12 @@ using System.Diagnostics;
 
 namespace RSVPeople.Api.Controllers;
 
+/*
+    Ian Ma
+    261210003
+    All Apis in file
+*/
+
 [ApiController]
 [Route("api/[controller]")]
 public class EventController : ControllerBase
@@ -261,7 +267,6 @@ public class EventController : ControllerBase
         return NoContent();
     }
 
-    //Get all public events 
     // GET /api/event/public
     [HttpGet("public")]
     public async Task<ActionResult<List<EventResponse>>> GetPublicEvents()

@@ -10,6 +10,12 @@ using Microsoft.EntityFrameworkCore.Metadata.Conventions;
 
 namespace RSVPeople.Api.Controllers;
 
+/*
+    Ian Ma
+    261210003
+    All Apis in file
+*/
+
 [ApiController]
 [Route("api/[controller]")]
 public class RSVPController : ControllerBase

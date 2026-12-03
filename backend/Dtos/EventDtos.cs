@@ -7,6 +7,7 @@ namespace RSVPeople.Api.Dtos;
 /*
     Ian Ma
     261210003
+    All records in file
 */
 
 public record CreateEventRequest(

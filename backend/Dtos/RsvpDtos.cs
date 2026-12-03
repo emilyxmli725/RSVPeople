@@ -3,6 +3,12 @@ using RSVPeople.Api.Models;
 
 namespace RSVPeople.Api.Dtos;
 
+/*
+    Ian Ma
+    261210003
+    All records in file
+*/
+
 public record CreateRsvpRequest(
     [Required] int EventId,
     int? AttendeeId,
