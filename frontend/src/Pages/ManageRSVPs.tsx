@@ -1,3 +1,9 @@
+{/*
+  Authors: Aurelia and Evelyn
+  Aurelia: 
+  Evelyn (261222673): implemented search bar, date filter and location filter.
+*/}
+
 import { useMemo, useState, type SubmitEvent } from "react"
 import { Navigate, Link } from "react-router-dom"
 import Navbar from "./AttendeeNavbar"

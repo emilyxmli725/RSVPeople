@@ -1,7 +1,7 @@
 {/*
   Authors: Aurelia and Evelyn
   Aurelia: 
-  Evelyn: Helped with general UI design
+  Evelyn: General UI design and to-do list
 */}
 
 import Navbar from "./OrganizerNavbar"

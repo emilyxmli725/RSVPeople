@@ -1,7 +1,7 @@
 {/*
   Authors: Aurelia and Evelyn
   Aurelia: 
-  Evelyn: implemented search bar, date filter and location filter.
+  Evelyn (261222673): implemented search bar, date filter and location filter.
 */}
 
 import { useMemo, useState, type ChangeEvent, type SubmitEvent } from "react"

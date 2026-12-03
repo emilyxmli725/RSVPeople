@@ -1,6 +1,6 @@
 {/*
   Authors: 
-  Evelyn: Copied mostly from Aurelia's RSVP.tsx content but changed UI and added go back button
+  Evelyn (261222673): Copied mostly from Aurelia's RSVP.tsx content but changed UI and added go back button
 */}
 
 import { useEffect, useState, type SubmitEvent } from "react"

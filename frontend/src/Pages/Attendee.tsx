@@ -1,7 +1,7 @@
 {/*
   Authors: Aurelia and Evelyn
   Aurelia: 
-  Evelyn: implemented display for public events and general UI
+  Evelyn (261222673): implemented display for public events and general UI
 */}
 
 import { useState, type SubmitEvent } from "react"

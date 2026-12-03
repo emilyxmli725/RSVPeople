@@ -1,7 +1,7 @@
 {/*
   Authors: Aurelia and Evelyn
   Aurelia: 
-  Evelyn: Added comments for website accessibility
+  Evelyn (261222673): Added comments for website accessibility
 */}
 
 import { Link } from "react-router-dom"

@@ -1,7 +1,7 @@
 {/*
   Authors: Aurelia and Evelyn
   Aurelia: 
-  Evelyn: Helped with general UI design and added publicizing the event feature
+  Evelyn (261222673): Helped with general UI design and added publicizing the event feature
 */}
 
 import confetti from "canvas-confetti"

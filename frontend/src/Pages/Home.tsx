@@ -1,5 +1,5 @@
 {/*
-  Authors: Aurelia and Evelyn
+  Authors: Aurelia and Evelyn (261222673)
   Both: Helped with general UI design
   Aurelia: 
 */}

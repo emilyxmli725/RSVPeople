@@ -1,4 +1,4 @@
-
+{/* Author: Evelyn (261222673) */}
 import { useState } from "react"
 import type { SubmitEvent } from "react"
 import { useCurrentUser } from "../hooks/AuthContext"
