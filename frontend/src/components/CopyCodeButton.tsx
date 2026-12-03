@@ -1,5 +1,7 @@
 import { useState } from "react"
 
+// Emily Li 261230570
+// created the CopyCodeButton component to provide a button that copies code to the clipboard and shows a temporary "Copied!" message.
 function CopyCodeButton({ code }: { code: string }) {
   const [copied, setCopied] = useState(false)
 
