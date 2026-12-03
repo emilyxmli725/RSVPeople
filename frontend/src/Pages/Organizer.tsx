@@ -6,7 +6,6 @@
 
 import Navbar from "./OrganizerNavbar"
 import Footer from "./Footer"
-import TodoPopup from "./ToDoPopup"
 import { Link } from "react-router-dom"
 import {
   Card,
@@ -21,6 +20,7 @@ import { useCurrentUser } from "../hooks/AuthContext"
 import { useEvents } from "../hooks/useEvents"
 import CopyCodeButton from "../components/CopyCodeButton"
 import UrgencyBadge from "../components/UrgencyBadge"
+import ToDoCard from "./ToDoCard"
 
 function Organizer() {
   const { user } = useCurrentUser()
@@ -33,7 +33,22 @@ function Organizer() {
       <main className="flex-1 flex flex-col items-center justify-center px-6 py-10">
         <h1 className="text-5xl font-bold mb-10 text-[#f57b67]">Organizer Home</h1>
 
-        <div className="grid w-full max-w-5xl gap-8 md:grid-cols-2">
+        <div className="grid w-full max-w-7xl gap-8 md:grid-cols-2 lg:grid-cols-3 items-stretch">
+          <Card className="min-h-80 border-0 bg-[#ed7865] text-white shadow-md rounded-xl p-4">
+            <CardHeader>
+              <CardTitle className="text-2xl font-semibold">Create Event!</CardTitle>
+            </CardHeader>
+            <CardContent className="flex-1 text-lg">
+              Set up a new event and share its code with attendees.
+            </CardContent>
+            <CardFooter>
+              <Link
+                to="/event"
+                className="w-full rounded bg-[#F3DE8A] py-3 text-center text-lg font-semibold text-slate-900 transition hover:brightness-95">
+                Let's go!
+              </Link>
+            </CardFooter>
+          </Card>
           <Card className="min-h-80 border-0 bg-[#f3998a] text-white shadow-md rounded-xl p-4">
             <CardHeader>
               <CardTitle className="text-2xl font-semibold">Manage Events</CardTitle>
@@ -72,25 +87,11 @@ function Organizer() {
             </CardFooter>
           </Card>
 
-          <Card className="min-h-80 border-0 bg-[#ed7865] text-white shadow-md rounded-xl p-4">
-            <CardHeader>
-              <CardTitle className="text-2xl font-semibold">Create Event!</CardTitle>
-            </CardHeader>
-            <CardContent className="flex-1 text-lg">
-              Set up a new event and share its code with attendees.
-            </CardContent>
-            <CardFooter>
-              <Link
-                to="/event"
-                className="w-full rounded bg-[#F3DE8A] py-3 text-center text-lg font-semibold text-slate-900 transition hover:brightness-95">
-                Let's go!
-              </Link>
-            </CardFooter>
-          </Card>
-        </div>
-      </main>
+          <ToDoCard />
 
-      <TodoPopup />
+        </div>
+
+      </main>
       <Footer />
     </div>
   )

@@ -1,5 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 
+//Emily Li 261230570
+
 namespace RSVPeople.Api.Dtos;
 
 public record SignupRequest(
