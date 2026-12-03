@@ -4,6 +4,11 @@ using RSVPeople.Api.Models;
 
 namespace RSVPeople.Api.Dtos;
 
+/*
+    Ian Ma
+    261210003
+*/
+
 public record CreateEventRequest(
     [Required] int OrganizerId,
     [Required, MaxLength(150)] string EventName,
