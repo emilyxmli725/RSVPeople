@@ -95,7 +95,7 @@ function TodoCard() {
   }
 
   return (
-    <Card className="min-h-80 min-w-0 flex flex-col border-0 bg-[#6154A0] text-white shadow-md rounded-xl p-4">
+    <Card className="min-h-80 min-w-0 flex flex-col border-0 bg-[#fb9e8e] text-white shadow-md rounded-xl p-4">
 
       <CardHeader>
         <CardTitle className="text-2xl font-semibold">
@@ -120,7 +120,7 @@ function TodoCard() {
               setText("")
             }}
             disabled={busy || loading}
-            className="w-full appearance-none rounded bg-[#9BD4CB] pl-3 pr-10 py-2 text-slate-900"
+            className="w-full appearance-none rounded bg-[#f9e58e] pl-3 pr-10 py-2 text-slate-900"
           >
             <option value="">Select an event</option>
 
@@ -161,7 +161,7 @@ function TodoCard() {
               loading ||
               !!error
             }
-            className="rounded bg-[#EB9486] px-3 py-2 font-semibold text-slate-900 hover:brightness-95 disabled:opacity-50"
+            className="rounded bg-[#f57b67] px-3 py-2 font-semibold text-slate-900 hover:brightness-95 disabled:opacity-50"
           >
             Add
           </button>
@@ -194,7 +194,7 @@ function TodoCard() {
             {tasks.map((task) => (
               <li
                 key={task.todoId}
-                className="flex items-center justify-between gap-2 rounded bg-[#7D7ABC] px-3 py-2"
+                className="flex items-center justify-between gap-2 rounded bg-[#f57b67] px-3 py-2"
               >
                 <input
                   type="checkbox"
