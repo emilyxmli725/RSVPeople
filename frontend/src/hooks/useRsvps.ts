@@ -91,8 +91,24 @@ export function useMyRsvps(attendeeId?: number) {
     if (attendeeId === undefined) return
     setLoading(true)
     try {
-      const { data } = await axios.get<MyRsvp[]>(`/api/rsvp/my-events/${attendeeId}`)
-      setRsvps(Array.isArray(data) ? data : [])
+      const { data } = await axios.get<RsvpItem[]>(`/api/rsvp/my-events/${attendeeId}`)
+      const list = Array.isArray(data) ? data : []
+      const byId = await fetchEventsById(list.map((r) => r.eventId))
+      setRsvps(
+        list.map((r) => {
+          const ev = byId.get(r.eventId)
+          return {
+            rsvpId: r.rsvpId,
+            eventId: r.eventId,
+            eventName: ev?.eventName ?? "Event unavailable",
+            eventLocation: ev?.eventLocation ?? "",
+            eventDate: ev?.eventDate ?? "",
+            attendeeName: r.attendeeName,
+            contactInfo: r.contactInfo,
+            dietaryRestrictions: r.dietaryRestrictions,
+          }
+        })
+      )
     } catch {
       setRsvps([])
     } finally {
