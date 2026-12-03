@@ -24,7 +24,7 @@ function Event() {
   const [status, setStatus] = useState("")
   const [isPublic, setIsPublic] = useState(false)
 
-  if (!user) return <Navigate to="/login" replace /> 
+  if (!user) return <Navigate to="/login" replace />
 
   const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -53,7 +53,7 @@ function Event() {
       <main className="flex-1 flex flex-col items-center justify-center px-6 py-10">
         <h1 className="text-4xl font-bold mb-8 text-[#ed7865]">Create Event</h1>
 
-        <Card className="w-full max-w-xl border-0 bg-[#f3998a] text-white shadow-md">
+        <Card className="w-full max-w-xl overflow-visible border-0 bg-[#f3998a] text-white shadow-md">
           <CardHeader>
             <CardTitle className="text-3xl font-semibold">Event Details</CardTitle>
           </CardHeader>
@@ -62,7 +62,7 @@ function Event() {
             <form onSubmit={handleSubmit} className="flex flex-col gap-5">
               <div className="flex flex-col gap-2">
                 <Label htmlFor="name">Event name</Label>
-                <Input id="name" placeholder="Name your event" required className={fieldStyle} value={name} onChange={(e) => setName(e.target.value)}/>
+                <Input id="name" placeholder="Name your event" required className={fieldStyle} value={name} onChange={(e) => setName(e.target.value)} />
               </div>
 
               <div className="flex flex-col gap-2">
@@ -79,7 +79,7 @@ function Event() {
 
               <div className="flex flex-col gap-2">
                 <Label htmlFor="location">Location</Label>
-                <Input id="location" placeholder="Where is your event happening?" required className={fieldStyle} value={location} onChange={(e) => setLocation(e.target.value)}/>
+                <Input id="location" placeholder="Where is your event happening?" required className={fieldStyle} value={location} onChange={(e) => setLocation(e.target.value)} />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -106,21 +106,40 @@ function Event() {
                   />
                 </div>
               </div>
-              
-            <label
-              htmlFor="event-visibility"
-              className="flex cursor-pointer items-center gap-3 rounded p-1 text-lg text-slate-700"
-            >
-              <input
-                id="event-visibility"
-                type="checkbox"
-                checked={isPublic}
-                onChange={(e) => setIsPublic(e.target.checked)}
-                className="h-5 w-5 shrink-0 cursor-pointer accent-[#6154A0]"
-              />
-              Make my event publicly visible
-            </label>
 
+            <div className="flex items-center justify-between gap-2">
+
+              <label
+                htmlFor="event-visibility"
+                className="flex cursor-pointer items-center gap-3 rounded p-1 text-lg text-slate-700"
+              >
+                <input
+                  id="event-visibility"
+                  type="checkbox"
+                  checked={isPublic}
+                  onChange={(e) => setIsPublic(e.target.checked)}
+                  className="h-5 w-5 shrink-0 cursor-pointer accent-[#6154A0]"
+                />
+                Make my event publicly visible
+              </label>
+
+              <span className="group relative">
+                <button
+                  type="button"
+                  aria-label="What does publicly visible mean?"
+                  className="flex h-5 w-5 items-center justify-center rounded-full bg-white/80 text-xs font-bold text-[#6154A0] outline-none focus-visible:ring-2 focus-visible:ring-white"
+                >
+                  ?
+                </button>
+                <span
+                  role="tooltip"
+                  className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 w-56 -translate-x-1/2 rounded bg-slate-900 px-3 py-2 text-xs text-white opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-within:opacity-100"
+                >
+                  Attendee users will be able to view and RSVP for your event without you sharing the event code.
+                </span>
+              </span>
+            
+              </div>
               <Button
                 type="submit"
                 className="w-full bg-[#ed7865] font-semibold text-white hover:bg-[#EB9486]/90"
