@@ -16,7 +16,7 @@ function AttendeeNavbar() {
   return (
     <nav className="bg-[#6154A0] text-white shadow-md">
       <div className="max-w-screen-2xl mx-auto px-6 py-4 flex items-center justify-between">
-        <Link to={homePath} className="font-heading text-xl font-bold tracking-tight">
+        <Link to={homePath} className="font-heading text-xl font-bold tracking-tight outline-none">
           RSVPlease
         </Link>
 
