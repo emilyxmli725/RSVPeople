@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# emily li 261230570
+# This script starts the .NET backend and serves the React frontend, also used by server for easy start 
 set -e
 
 echo "Starting .NET Backend on http://localhost:5241..."

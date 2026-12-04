@@ -2,6 +2,8 @@ using System.ComponentModel.DataAnnotations;
 
 namespace RSVPeople.Api.Dtos;
 
+// Emily Li 261230570
+// created all auth dtos for signup and login, including request and response models
 public record SignupRequest(
     [Required, EmailAddress] string Email,
     [Required, MinLength(6)] string Password,

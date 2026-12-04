@@ -1,6 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using RSVPeople.Api.Data;
 
+// Emily Li 261230570
+// created the Program.cs file to configure the application, including services, database context, and middleware
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();

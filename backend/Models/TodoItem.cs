@@ -2,6 +2,8 @@ using System.ComponentModel.DataAnnotations;
 
 namespace RSVPeople.Api.Models;
 
+// Emily Li 261230570
+// created the TodoItem model to define the structure of the TodoItem entity, including its properties and relationships
 public class TodoItem
 {
     [Key]

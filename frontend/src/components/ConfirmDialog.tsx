@@ -1,3 +1,6 @@
+// Emily Li 261230570
+// created the ConfirmDialog component to display a confirmation dialog with a title, message, and action buttons.
+
 type ConfirmDialogProps = {
   open: boolean
   title: string

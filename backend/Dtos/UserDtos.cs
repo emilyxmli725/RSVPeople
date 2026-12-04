@@ -2,6 +2,8 @@ using System.ComponentModel.DataAnnotations;
 
 namespace RSVPeople.Api.DTOs;
 
+// Emily Li 261230570
+// created all user dtos for getting, updating, and responding to users
 public record UserResponse(
     int Id,
     string Email,

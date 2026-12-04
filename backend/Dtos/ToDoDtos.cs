@@ -2,6 +2,8 @@ using System.ComponentModel.DataAnnotations;
 
 namespace RSVPeople.Api.DTOs;
 
+// Emily Li 261230570
+// created all todo dtos for creating, updating, and responding to todos 
 public record CreateTodoRequest(
     [Required, MaxLength(255)] string TaskDescription,
     DateTime? DueDate
