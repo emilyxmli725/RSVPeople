@@ -1,3 +1,9 @@
+{/*
+  Authors: Aurelia and Evelyn
+  Aurelia: All elements on page aside from Evelyn's accessibility comments
+  Evelyn: Added comments for website accessibility
+*/}
+
 import { Link, useLocation } from "react-router-dom"
 import CopyCodeButton from "../components/CopyCodeButton"
 

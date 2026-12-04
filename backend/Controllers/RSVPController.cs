@@ -8,6 +8,12 @@ using RSVPeople.Api.Dtos;
 using System.Diagnostics;
 using Microsoft.EntityFrameworkCore.Metadata.Conventions;
 
+/*
+    Ian Ma
+    261210003
+    All Api endpoints in file
+*/
+
 namespace RSVPeople.Api.Controllers;
 
 [ApiController]

@@ -1,3 +1,8 @@
+{/*
+  Authors: 
+  Evelyn: Copied mostly from Aurelia's RSVP.tsx content but changed UI and added go back button
+*/}
+
 import { useEffect, useState, type SubmitEvent } from "react"
 import { useSearchParams, useNavigate, Link } from "react-router-dom"
 import AttendeeNavbar from "./OrganizerNavbar"

@@ -1,3 +1,8 @@
+{/*
+  Authors: Aurelia w/ AI (Claude)
+  Aurelia: Tweaked parameters but used AI for this component overall
+*/}
+
 import { useEffect, useRef } from "react";
 import confetti from "canvas-confetti";
 

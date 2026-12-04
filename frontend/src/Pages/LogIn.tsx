@@ -1,3 +1,7 @@
+{/*
+  Author: Evelyn
+*/}
+
 import { type SubmitEvent, useState } from "react"
 import { useAuth } from "../hooks/useUsers"
 import { useNavigate, Link } from "react-router-dom"

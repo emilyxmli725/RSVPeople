@@ -4,6 +4,12 @@ using RSVPeople.Api.Data;
 using RSVPeople.Api.DTOs;
 using RSVPeople.Api.Models;
 
+/*
+    Ian Ma
+    261210003
+    All Api endpoints in file
+*/
+
 namespace RSVPeople.Api.Controllers;
 
 [ApiController]

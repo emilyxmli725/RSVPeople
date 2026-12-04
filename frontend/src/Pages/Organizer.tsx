@@ -1,6 +1,11 @@
+{/*
+  Authors: Aurelia and Evelyn
+  Aurelia: general UI, create events box, view events box
+  Evelyn: Helped with general UI design, color scheme
+*/}
+
 import Navbar from "./OrganizerNavbar"
 import Footer from "./Footer"
-import TodoPopup from "./ToDoPopup"
 import { Link } from "react-router-dom"
 import {
   Card,
@@ -14,6 +19,8 @@ import { Navigate } from "react-router-dom"
 import { useCurrentUser } from "../hooks/AuthContext"
 import { useEvents } from "../hooks/useEvents"
 import CopyCodeButton from "../components/CopyCodeButton"
+import UrgencyBadge from "../components/UrgencyBadge"
+import ToDoCard from "./ToDoCard"
 
 function Organizer() {
   const { user } = useCurrentUser()
@@ -26,7 +33,22 @@ function Organizer() {
       <main className="flex-1 flex flex-col items-center justify-center px-6 py-10">
         <h1 className="text-5xl font-bold mb-10 text-[#f57b67]">Organizer Home</h1>
 
-        <div className="grid w-full max-w-5xl gap-8 md:grid-cols-2">
+        <div className="grid w-full max-w-7xl gap-8 md:grid-cols-2 lg:grid-cols-3 items-stretch">
+          <Card className="min-h-80 border-0 bg-[#ed7865] text-white shadow-md rounded-xl p-4">
+            <CardHeader>
+              <CardTitle className="text-2xl font-semibold">Create Event!</CardTitle>
+            </CardHeader>
+            <CardContent className="flex-1 text-lg">
+              Set up a new event and share its code with attendees.
+            </CardContent>
+            <CardFooter>
+              <Link
+                to="/event"
+                className="w-full rounded bg-[#F3DE8A] py-3 text-center text-lg font-semibold text-slate-900 transition hover:brightness-95">
+                Let's go!
+              </Link>
+            </CardFooter>
+          </Card>
           <Card className="min-h-80 border-0 bg-[#f3998a] text-white shadow-md rounded-xl p-4">
             <CardHeader>
               <CardTitle className="text-2xl font-semibold">Manage Events</CardTitle>
@@ -40,7 +62,10 @@ function Organizer() {
                 <ul className="max-h-64 space-y-3 overflow-y-auto">
                   {events.map((ev) => (
                     <li key={ev.eventId} className="rounded bg-[#f77c69] p-3">
-                      <div className="font-semibold">{ev.eventName}</div>
+                      <div className="flex items-start justify-between gap-2">
+                        <span className="font-semibold">{ev.eventName}</span>
+                        <UrgencyBadge date={ev.eventDate} />
+                      </div>
                       <div className="text-sm">
                         {new Date(ev.eventDate).toLocaleString()} · {ev.eventLocation}
                       </div>
@@ -62,25 +87,11 @@ function Organizer() {
             </CardFooter>
           </Card>
 
-          <Card className="min-h-80 border-0 bg-[#ed7865] text-white shadow-md rounded-xl p-4">
-            <CardHeader>
-              <CardTitle className="text-2xl font-semibold">Create Event!</CardTitle>
-            </CardHeader>
-            <CardContent className="flex-1 text-lg">
-              Set up a new event and share its code with attendees.
-            </CardContent>
-            <CardFooter>
-              <Link
-                to="/event"
-                className="w-full rounded bg-[#F3DE8A] py-3 text-center text-lg font-semibold text-slate-900 transition hover:brightness-95">
-                Let's go!
-              </Link>
-            </CardFooter>
-          </Card>
-        </div>
-      </main>
+          <ToDoCard />
 
-      <TodoPopup />
+        </div>
+
+      </main>
       <Footer />
     </div>
   )

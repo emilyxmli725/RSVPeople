@@ -1,5 +1,12 @@
+{/*
+  Authors: 
+  Aurelia: everything....
+  Evelyn: a few lines for public events feature
+*/}
+
 import { useCallback, useEffect, useState } from "react"
 import axios from "axios"
+import { sortBySoonest } from "../utils/eventTiming"
 
 export interface EventItem {
   eventId: number
@@ -41,7 +48,7 @@ export function useEvents(organizerId?: number) {
     setLoading(true)
     try {
       const { data } = await axios.get<EventItem[]>(`/api/event/organizer/${organizerId}`)
-      setEvents(Array.isArray(data) ? data : [])
+      setEvents(Array.isArray(data) ? sortBySoonest(data, (e) => e.eventDate) : [])
     } catch {
       setEvents([])
     } finally {
@@ -95,7 +102,17 @@ export function usePublicEvents() {
   useEffect(() => {
     axios
       .get<EventItem[]>("/api/event/public")
-      .then(({ data }) => setEvents(Array.isArray(data) ? data : []))
+      .then(({ data }) => {
+        const startOfToday = new Date().setHours(0, 0, 0, 0)
+        setEvents(
+          Array.isArray(data)
+            ? sortBySoonest(
+                data.filter((e) => new Date(e.eventDate).getTime() >= startOfToday),
+                (e) => e.eventDate
+              )
+            : []
+        )
+      })
       .catch(() => setEvents([]))
       .finally(() => setLoading(false))
   }, [])

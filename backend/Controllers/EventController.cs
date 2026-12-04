@@ -7,6 +7,12 @@ using RSVPeople.Api.Data;
 using System.Security.Cryptography;
 using System.Diagnostics;
 
+/*
+    Ian Ma
+    261210003
+    All Api endpoints in file
+*/
+
 namespace RSVPeople.Api.Controllers;
 
 [ApiController]
@@ -261,7 +267,6 @@ public class EventController : ControllerBase
         return NoContent();
     }
 
-    //Get all public events 
     // GET /api/event/public
     [HttpGet("public")]
     public async Task<ActionResult<List<EventResponse>>> GetPublicEvents()

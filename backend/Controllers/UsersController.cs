@@ -5,8 +5,8 @@ using RSVPeople.Api.Models;
 using RSVPeople.Api.DTOs;
 using RSVPeople.Api.Data;
 
-// Emily Li 261230570
-// created all user api endpoints for getting, updating, and deleting users
+//Emily Li 261230570
+// created all user api endpoints
 namespace RSVPeople.Api.Controllers
 {
     [Route("api/[controller]")]

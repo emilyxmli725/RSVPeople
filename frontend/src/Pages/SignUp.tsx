@@ -1,3 +1,7 @@
+{/*
+  Author: Evelyn
+*/}
+
 import { type SubmitEvent, useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import { useAuth } from "../hooks/useUsers"
@@ -89,6 +93,7 @@ function SignUp() {
               autoComplete="new-password"
               placeholder="Password"
               required
+              minLength={6}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className={inputStyle}

@@ -1,6 +1,12 @@
 using System.ComponentModel.DataAnnotations;
 using RSVPeople.Api.Models;
 
+/*
+    Ian Ma
+    261210003
+    All records in file
+*/
+
 namespace RSVPeople.Api.Dtos;
 
 public record CreateRsvpRequest(
